@@ -2,7 +2,11 @@
  * Inlines index.html + its stylesheet + its script into one self-contained
  * page, for hosts that only accept a single file (and block external CSS).
  *
- *   node tools/build-single.mjs [outfile]
+ *   node tools/build-single.mjs [outfile] [title]
+ *
+ * The title defaults to the page's own <title>. Override it for surfaces that
+ * list the page by name alongside others, where the trailing role reads as
+ * filler rather than as part of the name.
  */
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
@@ -23,7 +27,7 @@ const grab = (open, close) => {
   return html.slice(start + open.length, end).trim();
 };
 
-const title = grab("<title>", "</title>");
+const title = process.argv[3] ?? grab("<title>", "</title>");
 const fonts = html.match(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis[^>]*>/)[0];
 const body = grab("<body>", "</body>")
   .replace(/<script src="assets\/js\/main\.js"><\/script>\s*$/, "")
