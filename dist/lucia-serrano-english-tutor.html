@@ -1,0 +1,1730 @@
+<title>Lucía Serrano — English Tutor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+/* ==========================================================================
+   Lucía Serrano — English tutor
+   Design language: warm cream ground, coral accent, deep navy for contrast
+   bands, oversized asymmetric corner radii, clip-reveal motion.
+   ========================================================================== */
+
+/* --- Tokens ------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  --cream:        #FEF5EC;
+  --cream-deep:   #FBEADC;
+  --white:        #FEFEFE;
+  --coral:        #EF4E60;
+  --coral-deep:   #D93A4C;
+  --coral-soft:   #F37F88;
+  --coral-wash:   #FDE3E4;
+  --navy:         #292D53;
+  --navy-deep:    #1E2240;
+
+  --ink:          #292D53;
+  --ink-muted:    rgba(41, 45, 83, .72);
+  --ink-faint:    rgba(41, 45, 83, .28);
+  --on-navy:      #FEF5EC;
+  --on-navy-mute: rgba(254, 245, 236, .78);
+
+  --tint-blush:   #FDE7E4;
+  --tint-mint:    #E9F6EE;
+  --tint-lemon:   #F9FFCD;
+
+  --font-display: "Figtree", "Trebuchet MS", "Helvetica Neue", sans-serif;
+  --font-body:    "Hanken Grotesk", "Segoe UI", "Helvetica Neue", sans-serif;
+
+  --r-sm:   14px;
+  --r-md:   24px;
+  --r-lg:   40px;
+  --r-xl:   120px;
+  --r-pill: 999px;
+
+  --shell:  1400px;
+  --gutter: clamp(20px, 5vw, 72px);
+
+  --ease:   cubic-bezier(.16, 1, .3, 1);
+  --dur:    .9s;
+}
+
+/* --- Reset -------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: clamp(15px, .55vw + 13px, 17px);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, svg, video { display: block; max-width: 100%; }
+button, input, textarea { font: inherit; color: inherit; }
+a { color: var(--coral); text-decoration: none; }
+h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+}
+
+.skip:focus-visible {
+  position: fixed;
+  top: 12px; left: 12px;
+  z-index: 100;
+  width: auto; height: auto;
+  margin: 0; padding: 12px 20px;
+  clip-path: none;
+  border-radius: var(--r-pill);
+  background: var(--coral);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+/* --- Type --------------------------------------------------------------- */
+.display,
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -.026em;
+  color: var(--coral);
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(2.6rem, 5.4vw, 4.35rem); }
+h2 { font-size: clamp(2.1rem, 4.2vw, 3.5rem); }
+h3 { font-size: clamp(1.35rem, 1.7vw, 1.75rem); }
+
+/* The airy, light-weight variant used for Quick Stats / Single lesson */
+.display--light { font-weight: 300; letter-spacing: -.018em; }
+.display em     { font-style: italic; }
+
+.lede {
+  font-size: clamp(1rem, .5vw + .92rem, 1.16rem);
+  color: var(--ink-muted);
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: var(--coral);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: .74rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+/* A value the tutor still has to fill in. Visibly marked, never invented. */
+.ph {
+  font-style: normal;
+  color: inherit;
+  opacity: .75;
+  border-bottom: 2px dotted currentColor;
+  padding-bottom: 1px;
+}
+/* For placeholders that run to several lines, a wash reads calmer. */
+.ph--block {
+  display: block;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(239, 78, 96, .07);
+  font-style: italic;
+  opacity: .8;
+}
+
+/* --- Layout ------------------------------------------------------------- */
+.shell {
+  width: min(100% - var(--gutter) * 2, var(--shell));
+  margin-inline: auto;
+}
+
+section { position: relative; }
+
+.band          { padding-block: clamp(72px, 9vw, 148px); }
+.band--cream   { background: var(--cream); }
+.band--white   { background: var(--white); }
+.band--navy    { background: var(--navy); color: var(--on-navy); }
+.band--tight   { padding-block: clamp(48px, 6vw, 96px); }
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 5vw, 88px);
+  align-items: center;
+}
+
+/* --- Buttons ------------------------------------------------------------ */
+.btn {
+  --btn-bg: var(--coral);
+  --btn-fg: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 13px 30px;
+  border: 2px solid var(--btn-bg);
+  border-radius: var(--r-pill);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color .3s var(--ease),
+    border-color     .3s var(--ease),
+    color            .3s var(--ease),
+    transform        .3s var(--ease),
+    box-shadow       .3s var(--ease);
+}
+.btn:hover,
+.btn:focus-visible {
+  --btn-bg: var(--coral-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -12px rgba(217, 58, 76, .8);
+}
+.btn:active { transform: translateY(0); }
+
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--coral);
+  border-color: var(--coral);
+}
+.btn--ghost:hover,
+.btn--ghost:focus-visible {
+  --btn-bg: var(--coral);
+  --btn-fg: var(--white);
+  border-color: var(--coral);
+}
+
+.btn--block { width: 100%; }
+
+/* --- Header ------------------------------------------------------------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  padding-block: 14px;
+  background: var(--cream);
+  transition: box-shadow .35s var(--ease), background-color .35s var(--ease);
+}
+.header.is-stuck { box-shadow: 0 10px 30px -22px rgba(41, 45, 83, .55); }
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 10px 12px 10px 22px;
+  border-radius: var(--r-pill);
+  background: var(--white);
+  box-shadow: 0 2px 20px -14px rgba(41, 45, 83, .5);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.06rem;
+  letter-spacing: -.02em;
+  color: var(--coral);
+}
+.brand__dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--coral);
+  flex: none;
+  transition: transform .5s var(--ease);
+}
+.brand:hover .brand__dot { transform: scale(1.12) rotate(12deg); }
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 30px);
+}
+.nav__link {
+  position: relative;
+  padding: 6px 2px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--ink);
+  transition: color .25s var(--ease);
+}
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--coral);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .4s var(--ease);
+}
+.nav__link:hover,
+.nav__link:focus-visible,
+.nav__link.is-active { color: var(--coral); }
+.nav__link:hover::after,
+.nav__link:focus-visible::after,
+.nav__link.is-active::after { transform: scaleX(1); }
+
+.nav__cta { flex: none; }
+.nav__link-cta { display: none; }
+
+.nav__toggle {
+  display: none;
+  width: 46px; height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--coral);
+  cursor: pointer;
+}
+.nav__toggle span,
+.nav__toggle span::before,
+.nav__toggle span::after {
+  display: block;
+  width: 18px; height: 2px;
+  margin-inline: auto;
+  border-radius: 2px;
+  background: var(--white);
+  transition: transform .35s var(--ease), opacity .2s linear;
+}
+.nav__toggle span::before,
+.nav__toggle span::after { content: ""; position: relative; }
+.nav__toggle span::before { top: -6px; }
+.nav__toggle span::after  { top: 4px; }
+.nav__toggle[aria-expanded="true"] span { background: transparent; }
+.nav__toggle[aria-expanded="true"] span::before { transform: translateY(6px) rotate(45deg); }
+.nav__toggle[aria-expanded="true"] span::after  { transform: translateY(-4px) rotate(-45deg); }
+
+/* --- Hero --------------------------------------------------------------- */
+.hero { padding-block: clamp(40px, 5vw, 84px) clamp(72px, 9vw, 140px); }
+.hero .split { align-items: center; }
+
+.hero__copy > * + * { margin-top: clamp(22px, 2.4vw, 34px); }
+.hero h1 { max-width: 12ch; }
+
+/* --- Media slots -------------------------------------------------------- */
+.media {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--cream-deep);
+}
+.media > img,
+.media > video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.media > .slot { position: absolute; inset: 0; }
+.media--4x3   { aspect-ratio: 4 / 3; }
+.media--16x9  { aspect-ratio: 16 / 9; }
+.media--3x4   { aspect-ratio: 3 / 4; }
+.media--wide  { aspect-ratio: 3 / 2; }
+
+/* Designed stand-in shown until a real photo/video is dropped in. */
+.slot {
+  display: grid;
+  place-content: center;
+  gap: 18px;
+  padding: 28px;
+  text-align: center;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      var(--cream-deep) 0 14px,
+      #F7E0D2 14px 28px
+    );
+}
+.slot__mark {
+  width: 84px; height: 84px;
+  margin-inline: auto;
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  background: var(--coral);
+  color: var(--white);
+}
+.slot__mark svg { width: 34px; height: 34px; }
+.slot__label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: .96rem;
+  color: var(--coral);
+}
+.slot__hint {
+  font-size: .82rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  max-width: 30ch;
+  margin-inline: auto;
+}
+
+/* --- About -------------------------------------------------------------- */
+.about__copy > * + * { margin-top: 22px; }
+.about h2 { max-width: 11ch; }
+.about__text { color: var(--ink-muted); max-width: 46ch; }
+.about__text + .about__text { margin-top: 18px; }
+
+/* --- Quick stats -------------------------------------------------------- */
+.stats__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(30px, 4vw, 62px) clamp(24px, 3vw, 48px);
+  margin-top: clamp(38px, 5vw, 72px);
+}
+.stat__value {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.6rem, 4.4vw, 3.9rem);
+  line-height: 1;
+  letter-spacing: -.03em;
+  color: var(--coral);
+}
+.stat__value svg { width: .78em; height: .78em; margin-left: 8px; flex: none; }
+.stat__label {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  color: var(--coral);
+}
+.stat__note {
+  margin-top: 8px;
+  font-size: .9rem;
+  color: var(--ink-muted);
+  max-width: 26ch;
+}
+
+.flower {
+  width: clamp(120px, 15vw, 205px);
+  margin-top: clamp(10px, 2vw, 26px);
+}
+.flower svg { width: 100%; height: auto; overflow: visible; }
+.flower__petals {
+  fill: var(--coral-soft);
+  transform-origin: 100px 100px;
+  animation: flower-sway 9s ease-in-out infinite;
+}
+@keyframes flower-sway {
+  0%, 100% { transform: rotate(-6deg) scale(1); }
+  50%      { transform: rotate(6deg)  scale(1.04); }
+}
+.flower__pupil { transition: transform .12s linear; }
+
+.stats__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* --- How it works ------------------------------------------------------- */
+.steps { margin-top: clamp(34px, 4vw, 60px); }
+
+.step {
+  --step-bg: transparent;
+  --step-fg: var(--coral);
+  --step-body: var(--ink-muted);
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--ink-faint);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+.step:last-child { border-bottom: 1px solid var(--ink-faint); }
+
+/* The navy band bleeds past the shell, exactly as in the reference. */
+.step::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  background: var(--navy);
+  opacity: 0;
+  transition: opacity .45s var(--ease);
+  pointer-events: none;
+}
+.step:hover,
+.step.is-open { --step-fg: var(--white); --step-body: rgba(254, 245, 236, .86); }
+.step:hover::before,
+.step.is-open::before { opacity: 1; }
+
+.step__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(90px, .8fr) minmax(0, 1.3fr) minmax(0, 2.4fr);
+  align-items: start;
+  gap: clamp(16px, 3vw, 44px);
+  padding-block: clamp(26px, 3.2vw, 46px);
+}
+.step__num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1;
+  letter-spacing: -.04em;
+  color: var(--step-fg);
+  transition: color .35s var(--ease);
+}
+.step__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.05rem, 1.4vw, 1.4rem);
+  line-height: 1.25;
+  color: var(--step-fg);
+  transition: color .35s var(--ease);
+}
+.step__body {
+  margin: 0;
+  color: var(--step-body);
+  transition: color .35s var(--ease);
+  max-width: 62ch;
+}
+
+/* --- Testimonials ------------------------------------------------------- */
+.quotes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 26px);
+  margin-top: clamp(34px, 4vw, 62px);
+}
+.quote {
+  --quote-tint: var(--tint-blush);
+  padding: clamp(24px, 2.4vw, 38px);
+  background: var(--white);
+  transition: background-color .4s var(--ease), transform .4s var(--ease);
+}
+.quote:hover { background: var(--quote-tint); transform: translateY(-6px); }
+.quote:nth-child(2) { --quote-tint: var(--tint-mint); }
+.quote:nth-child(3) { --quote-tint: var(--tint-lemon); }
+
+.quote__avatar {
+  width: 62px; height: 62px;
+  border-radius: 50%;
+  background: var(--cream-deep);
+  display: grid;
+  place-content: center;
+  color: var(--coral);
+}
+.quote__avatar svg { width: 34px; height: 34px; }
+.quote__name {
+  margin-top: 22px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--coral);
+}
+.quote__role { font-size: .9rem; color: var(--coral); opacity: .85; }
+.quote__text { margin-top: 16px; color: var(--ink-muted); }
+
+/* --- Trial banner ------------------------------------------------------- */
+.trial__copy > * + * { margin-top: 22px; }
+
+/* --- Package options (card over photo) ---------------------------------- */
+.packages { position: relative; overflow: hidden; }
+.packages__bg { position: absolute; inset: 0; }
+.packages__bg .media { height: 100%; border-radius: 0; }
+.packages__bg:has(img, video)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(41, 45, 83, .34);
+}
+.packages__inner {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding-block: clamp(72px, 9vw, 150px);
+}
+.packages__card {
+  width: min(100%, 520px);
+  padding: clamp(30px, 3.4vw, 52px);
+  border-radius: var(--r-md);
+  background: rgba(254, 245, 236, .9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  text-align: center;
+}
+.packages__card > * + * { margin-top: 18px; }
+
+/* --- Pricing ------------------------------------------------------------ */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 40px);
+}
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(28px, 3vw, 48px);
+  border-radius: var(--r-lg);
+  background: var(--white);
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+}
+.plan:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px -40px rgba(41, 45, 83, .55);
+}
+.plan__name { font-weight: 700; }
+.plan__desc { color: var(--ink-muted); }
+.plan__desc b { font-weight: 700; color: var(--coral); }
+.plan__price {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--coral);
+}
+.plan .btn { margin-top: auto; align-self: flex-start; }
+
+/* --- Single lesson ------------------------------------------------------ */
+.single { overflow: hidden; }
+.single__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(28px, 4vw, 64px);
+}
+.single__panel {
+  position: relative;
+  padding: clamp(30px, 3.4vw, 54px);
+  border-radius: 0 0 var(--r-xl) 0;
+  background: var(--coral);
+  color: var(--white);
+}
+.single__panel h3 { color: var(--white); font-weight: 600; }
+.single__panel p { margin-top: 14px; color: rgba(255, 255, 255, .9); max-width: 46ch; }
+
+/* --- FAQ ---------------------------------------------------------------- */
+.faq__grid {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 2fr);
+  gap: clamp(30px, 4vw, 72px);
+}
+.faq__aside > * + * { margin-top: 22px; }
+.faq__aside h2 { max-width: 8ch; }
+
+.faq__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+.faq__bar strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--coral);
+}
+.faq__search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 240px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(239, 78, 96, .5);
+  color: var(--coral);
+}
+.faq__search input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--coral);
+  min-width: 0;
+}
+.faq__search input::placeholder { color: var(--coral); opacity: .7; }
+.faq__search input:focus { outline: none; }
+.faq__search svg { width: 18px; height: 18px; flex: none; }
+
+.faq__list { display: grid; gap: 12px; }
+
+.faq__item {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  border: 1px solid rgba(239, 78, 96, .55);
+  background: transparent;
+  overflow: hidden;
+}
+.faq__item[hidden] { display: none; }
+.faq__num {
+  display: grid;
+  place-content: center;
+  background: var(--coral);
+  color: rgba(254, 245, 236, .88);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.14rem;
+}
+.faq__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  padding: 22px clamp(18px, 2vw, 30px);
+  border: 0;
+  background: transparent;
+  color: var(--coral);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1rem, 1.1vw, 1.1rem);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .3s var(--ease);
+}
+.faq__q:hover { background: rgba(239, 78, 96, .07); }
+.faq__q svg {
+  width: 20px; height: 20px; flex: none;
+  transition: transform .4s var(--ease);
+}
+.faq__q[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+.faq__a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .45s var(--ease);
+}
+.faq__item.is-open .faq__a { grid-template-rows: 1fr; }
+.faq__a > div { overflow: hidden; }
+.faq__a p {
+  padding: 0 clamp(18px, 2vw, 30px) 24px;
+  color: var(--coral);
+  max-width: 68ch;
+}
+
+.faq__empty {
+  padding: 26px 4px;
+  color: var(--ink-muted);
+}
+
+/* --- Goals panel -------------------------------------------------------- */
+.goals__panel {
+  margin-top: clamp(26px, 3vw, 44px);
+  margin-right: calc(50% - 50vw);
+  padding: clamp(40px, 5vw, 86px) clamp(28px, 4vw, 76px);
+  border-radius: 0 var(--r-xl) 0 0;
+  background: var(--navy);
+  color: var(--on-navy);
+}
+.goals__panel p {
+  max-width: 34ch;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.15rem, 1.7vw, 1.6rem);
+  line-height: 1.4;
+  color: var(--on-navy);
+}
+.goals__panel .btn { margin-top: 30px; }
+
+/* --- Contact ------------------------------------------------------------ */
+.contact { background: var(--navy); padding-top: 0; }
+.contact__card {
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  background: var(--cream);
+  padding: clamp(38px, 5vw, 86px) clamp(26px, 4vw, 72px);
+  transform: translateY(calc(-1 * clamp(40px, 6vw, 110px)));
+  margin-bottom: calc(-1 * clamp(40px, 6vw, 110px));
+}
+.contact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: clamp(28px, 4vw, 64px);
+}
+.contact h2 { max-width: 6ch; }
+
+.form { display: grid; gap: 20px; }
+.form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.field { display: grid; gap: 7px; }
+.field > span { font-size: .93rem; color: var(--coral); }
+.field input,
+.field textarea {
+  padding: 12px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--coral);
+  border-radius: 4px 4px 0 0;
+  background: var(--coral-wash);
+  color: var(--ink);
+  transition: background-color .3s var(--ease), box-shadow .3s var(--ease);
+}
+.field textarea { min-height: 118px; resize: vertical; }
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  background: #FCD6D9;
+  box-shadow: 0 2px 0 0 var(--coral);
+}
+.form__note { font-size: .84rem; color: var(--ink-muted); }
+.form__status {
+  min-height: 1.4em;
+  font-size: .92rem;
+  color: var(--coral);
+  font-weight: 600;
+}
+
+/* --- Footer ------------------------------------------------------------- */
+.footer { background: var(--navy); color: var(--on-navy); padding-block: clamp(52px, 6vw, 90px) 36px; }
+.footer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) repeat(4, minmax(0, 1fr));
+  gap: clamp(26px, 3vw, 48px);
+}
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--on-navy);
+}
+.footer h4 {
+  margin-bottom: 14px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: .8rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--on-navy);
+}
+.footer li + li { margin-top: 9px; }
+.footer a, .footer p { color: var(--on-navy-mute); font-size: .94rem; }
+.footer a { transition: color .25s var(--ease); }
+.footer a:hover, .footer a:focus-visible { color: var(--coral); }
+.footer__base {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  justify-content: space-between;
+  margin-top: clamp(38px, 4vw, 64px);
+  padding-top: 22px;
+  border-top: 1px solid rgba(254, 245, 236, .2);
+  font-size: .86rem;
+  color: var(--on-navy-mute);
+}
+
+/* ==========================================================================
+   Motion
+   The signature move from the reference: content slides in from the left
+   behind a hard clip at the container edge, fading up as it arrives.
+   ========================================================================== */
+.reveal { --d: 0ms; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Clip-slide, used for the hero and section headings. The clip trims the
+     left edge only — negative insets elsewhere keep hover shadows visible
+     and keep the observed box at full size. */
+  .reveal[data-anim="slide"] { clip-path: inset(-40px -100vw -40px 0); }
+  .reveal[data-anim="slide"] > * {
+    opacity: 0;
+    transform: translate3d(-88%, 0, 0);
+    transition:
+      opacity   var(--dur) var(--ease) var(--d),
+      transform var(--dur) var(--ease) var(--d);
+  }
+  .reveal[data-anim="slide"].is-in > * {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Horizontal wipe, used for the coral rate panel and the navy goals panel. */
+  .reveal[data-anim="wipe"] > * {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1s var(--ease) var(--d);
+  }
+  .reveal[data-anim="wipe"].is-in > * { clip-path: inset(0 0 0 0); }
+
+  /* Lift-and-fade, used for cards, rows and images. */
+  .reveal[data-anim="rise"] {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
+    transition:
+      opacity   .8s var(--ease) var(--d),
+      transform .8s var(--ease) var(--d);
+  }
+  .reveal[data-anim="rise"].is-in {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Vertical unveil on media, so photos settle rather than pop. */
+  .reveal[data-anim="zoom"] > * {
+    clip-path: inset(0 0 100% 0);
+    transform: scale(1.08);
+    transition:
+      clip-path 1s   var(--ease) var(--d),
+      transform 1.4s var(--ease) var(--d);
+  }
+  .reveal[data-anim="zoom"].is-in > * {
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .flower__petals { animation: none; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* --- Responsive --------------------------------------------------------- */
+@media (max-width: 1080px) {
+  .step__row { grid-template-columns: minmax(64px, .5fr) minmax(0, 1fr); }
+  .step__body { grid-column: 2; }
+  .quotes { grid-template-columns: 1fr; }
+  .plans  { grid-template-columns: 1fr; }
+  .faq__grid,
+  .contact__grid { grid-template-columns: 1fr; }
+  .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 860px) {
+  .nav__links {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0; right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 14px;
+    border-radius: var(--r-md);
+    background: var(--white);
+    box-shadow: 0 24px 50px -30px rgba(41, 45, 83, .6);
+  }
+  .nav__links:not(.is-open) { display: none; }
+  .nav { position: relative; }
+  .nav__link { padding: 12px 10px; }
+  .nav__link-cta { display: inline-flex; }
+  .nav__toggle { display: block; }
+  .nav__cta { display: none; }
+
+  .split,
+  .single__grid { grid-template-columns: 1fr; }
+  .hero .split { gap: 36px; }
+  .hero h1 { max-width: none; }
+
+  .single__panel { border-radius: 0 0 var(--r-lg) 0; }
+  .goals__panel { margin-right: 0; border-radius: 0 var(--r-lg) 0 0; }
+
+  .stats__grid { gap: 28px 20px; }
+  .faq__item { grid-template-columns: 62px minmax(0, 1fr); }
+  .form__row { grid-template-columns: 1fr; }
+  .footer__grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  .step__row { grid-template-columns: 1fr; gap: 10px; }
+  .step__body { grid-column: 1; }
+  .stats__grid { grid-template-columns: 1fr; }
+  .plan .btn, .hero .btn { align-self: stretch; width: 100%; }
+}
+
+</style>
+
+<a class="visually-hidden skip" href="#main">Skip to content</a>
+
+<!-- ===================================================================== -->
+<!-- Header                                                                -->
+<!-- ===================================================================== -->
+<header class="header" id="header">
+  <div class="shell">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top">
+        <span class="brand__dot" aria-hidden="true"></span>
+        Lucía Serrano
+      </a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+
+      <ul class="nav__links" id="nav-links">
+        <li><a class="nav__link" href="#about">About</a></li>
+        <li><a class="nav__link" href="#process">Process</a></li>
+        <li><a class="nav__link" href="#pricing">Pricing</a></li>
+        <li><a class="nav__link" href="#faq">FAQ</a></li>
+        <li><a class="btn nav__link-cta" href="#contact">Book Your Trial</a></li>
+      </ul>
+
+      <a class="btn nav__cta" href="#contact">Book Your Trial</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ===================================================================== -->
+<!-- Hero                                                                  -->
+<!-- ===================================================================== -->
+<section class="band hero" id="top">
+  <div class="shell split">
+    <div class="hero__copy">
+      <div class="reveal" data-anim="slide">
+        <h1 class="display">Let's Get You Speaking English with <em>Confidence</em></h1>
+      </div>
+      <div class="reveal" data-anim="slide" style="--d:110ms">
+        <p class="lede">Personalised online lessons built around your schedule, your goals and the way you actually learn. No cookie-cutter curriculum — just real conversation, and progress you can hear.</p>
+      </div>
+      <div class="reveal" data-anim="slide" style="--d:210ms">
+        <p><a class="btn" href="#contact">Book Your Trial</a></p>
+      </div>
+    </div>
+
+    <!-- MEDIA SLOT — replace the .slot div with:
+         <img src="assets/img/hero.jpg" alt="Lucía teaching an online English lesson" width="1200" height="900"> -->
+    <figure class="media media--4x3 reveal" data-anim="zoom" style="--d:120ms">
+      <div class="slot">
+        <span class="slot__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.7a1 1 0 0 0 .84-.46l.92-1.42A1 1 0 0 1 9.8 3.7h4.4a1 1 0 0 1 .84.42l.92 1.42a1 1 0 0 0 .84.46h1.7A2.5 2.5 0 0 1 21 8.5v8A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5Z"/>
+            <circle cx="12" cy="12.2" r="3.6"/>
+          </svg>
+        </span>
+        <span class="slot__label">Photo — hero</span>
+        <span class="slot__hint">Lucía at her desk, mid-lesson. Landscape 4:3, at least 1200&nbsp;px wide.</span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- About                                                                 -->
+<!-- ===================================================================== -->
+<section class="band band--white about" id="about">
+  <div class="shell split">
+    <!-- MEDIA SLOT — replace the .slot div with:
+         <video src="assets/img/intro.mp4" poster="assets/img/intro-poster.jpg" controls playsinline preload="metadata"></video> -->
+    <figure class="media media--16x9 reveal" data-anim="zoom">
+      <div class="slot">
+        <span class="slot__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.2 7.4v9.2a.8.8 0 0 0 1.22.68l7.3-4.6a.8.8 0 0 0 0-1.36l-7.3-4.6A.8.8 0 0 0 9.2 7.4Z"/></svg>
+        </span>
+        <span class="slot__label">Video — 45s introduction</span>
+        <span class="slot__hint">“Hi, I'm Lucía and I'll be your English tutor.” Landscape 16:9, MP4 with captions.</span>
+      </div>
+    </figure>
+
+    <div class="about__copy">
+      <div class="reveal" data-anim="slide">
+        <h2 class="display">👋 I will be your tutor!</h2>
+      </div>
+      <div class="reveal" data-anim="rise" style="--d:120ms">
+        <p class="about__text">I'm Lucía, an English teacher from Valencia, Spain. I've spent <span class="ph">[X]</span> years teaching English online to students across Europe and Latin America — and because I learned English as a second language myself, I know exactly which parts feel impossible before they click.</p>
+        <p class="about__text">Whether you're preparing for an exam, moving into an English-speaking role, or you just want to stop rehearsing sentences in your head before you say them, I'll help you get there.</p>
+        <p class="about__text">My approach? Less textbook drilling, more actual talking. We work on what matters to you — job interviews, presentations, small talk with colleagues, or whatever keeps you quiet in meetings.</p>
+      </div>
+      <div class="reveal" data-anim="rise" style="--d:200ms">
+        <p><a class="btn btn--ghost" href="#contact">Book Your Trial</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- Quick stats                                                           -->
+<!-- ===================================================================== -->
+<section class="band stats">
+  <div class="shell split">
+    <div>
+      <div class="stats__head">
+        <div class="reveal" data-anim="slide">
+          <h2 class="display display--light">Quick Stats</h2>
+        </div>
+
+        <div class="flower reveal" data-anim="rise" style="--d:150ms" id="flower">
+          <svg viewBox="0 0 200 200" role="img" aria-label="Decorative flower">
+            <path class="flower__petals" d="M100 22 A39 39 0 1 1 178 100 A39 39 0 1 1 100 178 A39 39 0 1 1 22 100 A39 39 0 1 1 100 22 Z"/>
+            <g class="flower__eyes">
+              <circle cx="88"  cy="96" r="9.5" fill="#FFFFFF"/>
+              <circle cx="112" cy="96" r="9.5" fill="#FFFFFF"/>
+              <circle class="flower__pupil" cx="88"  cy="96" r="4.6" fill="#292D53"/>
+              <circle class="flower__pupil" cx="112" cy="96" r="4.6" fill="#292D53"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <dl class="stats__grid">
+        <div class="stat reveal" data-anim="rise">
+          <dt class="visually-hidden">Lessons taught</dt>
+          <dd style="margin:0">
+            <span class="stat__value"><span class="ph">[000]</span></span>
+            <span class="stat__label">lessons</span>
+            <p class="stat__note">One-to-one classes, scheduled around real life.</p>
+          </dd>
+        </div>
+        <div class="stat reveal" data-anim="rise" style="--d:90ms">
+          <dt class="visually-hidden">Students</dt>
+          <dd style="margin:0">
+            <span class="stat__value"><span class="ph">[00]</span>+</span>
+            <span class="stat__label">students</span>
+            <p class="stat__note">From absolute beginners to C1 professionals.</p>
+          </dd>
+        </div>
+        <div class="stat reveal" data-anim="rise" style="--d:180ms">
+          <dt class="visually-hidden">Average rating</dt>
+          <dd style="margin:0">
+            <span class="stat__value">
+              <span class="ph">[0.0]</span>
+              <svg viewBox="0 0 24 24" fill="#F5C542" aria-hidden="true"><path d="m12 2.6 2.83 5.98 6.37.95-4.6 4.6 1.08 6.5L12 17.5l-5.68 3.13 1.08-6.5-4.6-4.6 6.37-.95Z"/></svg>
+            </span>
+            <span class="stat__label">average rating</span>
+            <p class="stat__note">A calm, judgement-free space to make mistakes in.</p>
+          </dd>
+        </div>
+        <div class="stat reveal" data-anim="rise" style="--d:270ms">
+          <dt class="visually-hidden">Languages spoken</dt>
+          <dd style="margin:0">
+            <span class="stat__value">3</span>
+            <span class="stat__label">languages spoken</span>
+            <p class="stat__note">English, Spanish and Valencian — so nobody gets stuck.</p>
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- MEDIA SLOT — replace with: <img src="assets/img/student.jpg" alt="A student studying"> -->
+    <figure class="media media--3x4 reveal" data-anim="zoom" style="--d:120ms">
+      <div class="slot">
+        <span class="slot__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5.5h6a2.5 2.5 0 0 1 2 1 2.5 2.5 0 0 1 2-1h6v12h-6a2.5 2.5 0 0 0-2 1 2.5 2.5 0 0 0-2-1H4Z"/>
+            <path d="M12 6.5v12"/>
+          </svg>
+        </span>
+        <span class="slot__label">Photo — a student at work</span>
+        <span class="slot__hint">Portrait 3:4. A studying/reading shot keeps the section warm.</span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- How it works                                                          -->
+<!-- ===================================================================== -->
+<section class="band band--tight" id="process">
+  <div class="shell">
+    <div class="reveal" data-anim="slide"><h2 class="display">How it works:</h2></div>
+  </div>
+
+  <div class="shell steps">
+    <div class="step reveal" data-anim="rise">
+      <div class="step__row">
+        <span class="step__num">01</span>
+        <span class="step__title">Placement chat</span>
+        <p class="step__body">Before your first paid lesson I'll work out where you actually are — not where a test says you should be. We talk, I listen for the gaps, and you get an honest picture of your level and what to work on first.</p>
+      </div>
+    </div>
+    <div class="step reveal" data-anim="rise" style="--d:70ms">
+      <div class="step__row">
+        <span class="step__num">02</span>
+        <span class="step__title">Trial lesson</span>
+        <p class="step__body">A free 25-minute session, entirely in English. We set your goals, I show you how I teach, and you find out whether my style fits you. No pressure to book anything afterwards.</p>
+      </div>
+    </div>
+    <div class="step reveal" data-anim="rise" style="--d:140ms">
+      <div class="step__row">
+        <span class="step__num">03</span>
+        <span class="step__title">Your first lesson</span>
+        <p class="step__body">We start with the thing you most need English for. I bring the structure — vocabulary sets, corrections, and a short plan — and you bring the topics. You'll leave the first lesson with something you can use the same week.</p>
+      </div>
+    </div>
+    <div class="step reveal" data-anim="rise" style="--d:210ms">
+      <div class="step__row">
+        <span class="step__num">04</span>
+        <span class="step__title">Methods &amp; practice</span>
+        <p class="step__body">Real materials over textbook dialogue: articles, podcasts, your own emails and slides. I mix guided drills for the things that need repetition with free conversation for the things that need confidence.</p>
+      </div>
+    </div>
+    <div class="step reveal" data-anim="rise" style="--d:280ms">
+      <div class="step__row">
+        <span class="step__num">05</span>
+        <span class="step__title">Homework that isn't a chore</span>
+        <p class="step__body">Short, specific tasks — a two-minute voice note, five sentences using this week's structure, one article. Enough to keep the language alive between lessons, never enough to make you dread opening it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- Testimonials                                                          -->
+<!-- ===================================================================== -->
+<section class="band band--tight">
+  <div class="shell">
+    <div class="reveal" data-anim="slide"><h2 class="display">What Students Say</h2></div>
+
+    <div class="quotes">
+      <figure class="quote reveal" data-anim="rise">
+        <span class="quote__avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="9" r="4"/><path d="M4.6 20a7.6 7.6 0 0 1 14.8 0"/></svg>
+        </span>
+        <figcaption class="quote__name"><span class="ph">[Student name]</span></figcaption>
+        <p class="quote__role"><span class="ph">[Their job or goal]</span></p>
+        <blockquote class="quote__text"><span class="ph ph--block">[Paste a real review here — around 40 words works best. Ask a student you've taught for a while; a specific detail about what changed for them beats a generic compliment.]</span></blockquote>
+      </figure>
+
+      <figure class="quote reveal" data-anim="rise" style="--d:110ms">
+        <span class="quote__avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="9" r="4"/><path d="M4.6 20a7.6 7.6 0 0 1 14.8 0"/></svg>
+        </span>
+        <figcaption class="quote__name"><span class="ph">[Student name]</span></figcaption>
+        <p class="quote__role"><span class="ph">[Their job or goal]</span></p>
+        <blockquote class="quote__text"><span class="ph ph--block">[Second review. If you have permission, a first name and a country make it feel real — “Marta, Poland” reads better than “M. K.”]</span></blockquote>
+      </figure>
+
+      <figure class="quote reveal" data-anim="rise" style="--d:220ms">
+        <span class="quote__avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="9" r="4"/><path d="M4.6 20a7.6 7.6 0 0 1 14.8 0"/></svg>
+        </span>
+        <figcaption class="quote__name"><span class="ph">[Student name]</span></figcaption>
+        <p class="quote__role"><span class="ph">[Their job or goal]</span></p>
+        <blockquote class="quote__text"><span class="ph ph--block">[Third review. Pick one that speaks to a different goal than the other two — exam, work, confidence — so the three cover more ground.]</span></blockquote>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- Free trial                                                            -->
+<!-- ===================================================================== -->
+<section class="band band--tight">
+  <div class="shell split">
+    <div class="trial__copy">
+      <div class="reveal" data-anim="slide"><h2 class="display">Book Your Free Trial!</h2></div>
+      <div class="reveal" data-anim="rise" style="--d:110ms">
+        <p class="lede">Your trial is always free. Book a 25-minute lesson and find out whether I'm the right tutor for you — that's the whole point of it.</p>
+      </div>
+      <div class="reveal" data-anim="rise" style="--d:190ms">
+        <p><a class="btn" href="#contact">Book Your Trial</a></p>
+      </div>
+    </div>
+
+    <!-- MEDIA SLOT — replace with: <img src="assets/img/writing.jpg" alt="A student taking notes"> -->
+    <figure class="media media--wide reveal" data-anim="zoom" style="--d:120ms">
+      <div class="slot">
+        <span class="slot__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16.8 3.9a2.1 2.1 0 0 1 3 3L9.6 17.1l-4 1 1-4Z"/><path d="M14.4 6.3 17.7 9.6"/></svg>
+        </span>
+        <span class="slot__label">Photo — taking notes</span>
+        <span class="slot__hint">Landscape 3:2. A close crop of hands and a notebook works well here.</span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- Package options                                                       -->
+<!-- ===================================================================== -->
+<section class="packages">
+  <div class="packages__bg" aria-hidden="true">
+    <!-- MEDIA SLOT — replace with: <img src="assets/img/desk.jpg" alt=""> -->
+    <figure class="media">
+      <div class="slot" style="height:100%">
+        <span class="slot__label">Photo — background</span>
+        <span class="slot__hint">Wide, low-contrast desk or classroom shot. It sits behind the card.</span>
+      </div>
+    </figure>
+  </div>
+
+  <div class="shell packages__inner">
+    <div class="packages__card reveal" data-anim="rise">
+      <h2 class="display">Package Options</h2>
+      <p>All lessons are <span class="ph">[50]</span> minutes via <span class="ph">[Google Meet / Zoom]</span>. Cancel or reschedule up to 24 hours ahead, no charge.</p>
+      <p><a class="btn" href="#pricing">Explore Packages</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- Pricing                                                               -->
+<!-- ===================================================================== -->
+<section class="band" id="pricing">
+  <div class="shell">
+    <div class="plans">
+      <article class="plan reveal" data-anim="rise">
+        <h3 class="plan__name">Chill</h3>
+        <p class="plan__desc">Four lessons a month, one a week. Right if you're keeping a good level ticking over, or easing back in after a break.</p>
+        <p class="plan__price">4 lessons × 1 week = <span class="ph">[€00]</span>/m</p>
+        <a class="btn" href="#contact">Start Now</a>
+      </article>
+
+      <article class="plan reveal" data-anim="rise" style="--d:110ms">
+        <h3 class="plan__name">Strong</h3>
+        <p class="plan__desc">Eight lessons a month, two a week. The pace most students settle on — enough repetition for speaking to get noticeably easier.</p>
+        <p class="plan__price">8 lessons × 2 weeks = <span class="ph">[€000]</span>/m</p>
+        <a class="btn" href="#contact">Start Now</a>
+      </article>
+
+      <article class="plan reveal" data-anim="rise" style="--d:220ms">
+        <h3 class="plan__name">Intensive</h3>
+        <p class="plan__desc">Twelve lessons a month, three a week. For a deadline — an exam, a relocation, a presentation you can't postpone.</p>
+        <p class="plan__price">12 lessons × 3 weeks = <span class="ph">[€000]</span>/m</p>
+        <a class="btn" href="#contact">Start Now</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- Single lesson                                                         -->
+<!-- ===================================================================== -->
+<section class="band band--white single">
+  <div class="shell single__grid">
+    <!-- MEDIA SLOT — replace with: <img src="assets/img/lucia.jpg" alt="Lucía Serrano"> -->
+    <figure class="media media--3x4 reveal" data-anim="zoom">
+      <div class="slot">
+        <span class="slot__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="9" r="4"/><path d="M4.6 20a7.6 7.6 0 0 1 14.8 0"/></svg>
+        </span>
+        <span class="slot__label">Photo — portrait of Lucía</span>
+        <span class="slot__hint">Portrait 3:4, looking at the camera. This is the one people remember.</span>
+      </div>
+    </figure>
+
+    <div>
+      <div class="reveal" data-anim="slide"><h2 class="display display--light">Single lesson</h2></div>
+      <div class="reveal" data-anim="wipe" style="--d:140ms">
+        <div class="single__panel">
+          <h3>Hourly rate: <span class="ph">[€00]</span></h3>
+          <p>Deliberately set so that good teaching stays reachable. Each <span class="ph">[50]</span>-minute session is unhurried — we go at your pace, and I'd rather you understood one thing properly than half-remembered five.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- FAQ                                                                   -->
+<!-- ===================================================================== -->
+<section class="band" id="faq">
+  <div class="shell faq__grid">
+    <aside class="faq__aside">
+      <div class="reveal" data-anim="rise"><span class="eyebrow">FAQ</span></div>
+      <div class="reveal" data-anim="slide" style="--d:90ms"><h2 class="display">Your questions, answered</h2></div>
+    </aside>
+
+    <div>
+      <div class="faq__bar">
+        <strong>Frequently asked questions</strong>
+        <label class="faq__search">
+          <span class="visually-hidden">Search the questions</span>
+          <input type="search" id="faq-search" placeholder="Looking for something?" autocomplete="off">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="m16 16 4 4"/></svg>
+        </label>
+      </div>
+
+      <div class="faq__list" id="faq-list">
+        <div class="faq__item reveal" data-anim="rise">
+          <span class="faq__num" aria-hidden="true">01</span>
+          <div>
+            <button class="faq__q" id="faq-q1" type="button" aria-expanded="false" aria-controls="faq-a1">
+              How long are the lessons?
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg>
+            </button>
+            <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1">
+              <div><p>Regular lessons are <span class="ph">[50]</span> minutes. Your free trial is 25 — long enough to talk properly and see whether we're a good fit, short enough that it costs you nothing but a coffee break.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq__item reveal" data-anim="rise" style="--d:60ms">
+          <span class="faq__num" aria-hidden="true">02</span>
+          <div>
+            <button class="faq__q" id="faq-q2" type="button" aria-expanded="false" aria-controls="faq-a2">
+              What packages do you offer?
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg>
+            </button>
+            <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2">
+              <div><p>Three monthly packages — Chill, Strong and Intensive — at four, eight and twelve lessons a month, plus single lessons if you'd rather not commit. You can move between them at any point.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq__item reveal" data-anim="rise" style="--d:120ms">
+          <span class="faq__num" aria-hidden="true">03</span>
+          <div>
+            <button class="faq__q" id="faq-q3" type="button" aria-expanded="false" aria-controls="faq-a3">
+              What language do we speak during class?
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg>
+            </button>
+            <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3">
+              <div><p>English about 95% of the time — that's how you improve fastest. But I'm a native Spanish speaker, so when a grammar point refuses to land I can explain it in Spanish and we move on instead of getting stuck.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq__item reveal" data-anim="rise" style="--d:180ms">
+          <span class="faq__num" aria-hidden="true">04</span>
+          <div>
+            <button class="faq__q" id="faq-q4" type="button" aria-expanded="false" aria-controls="faq-a4">
+              Can I take lessons on weekends?
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg>
+            </button>
+            <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4">
+              <div><p>Yes — I keep <span class="ph">[weekend slots / Saturday mornings]</span> open, and I teach across <span class="ph">[time zones you cover]</span>. Send me your usual week and I'll tell you honestly what I can fit.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq__item reveal" data-anim="rise" style="--d:240ms">
+          <span class="faq__num" aria-hidden="true">05</span>
+          <div>
+            <button class="faq__q" id="faq-q5" type="button" aria-expanded="false" aria-controls="faq-a5">
+              What if I need to reschedule?
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg>
+            </button>
+            <div class="faq__a" id="faq-a5" role="region" aria-labelledby="faq-q5">
+              <div><p>Move or cancel any lesson up to 24 hours beforehand at no cost. Life happens — I'd rather you rescheduled than sat through a lesson you can't concentrate in.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq__item reveal" data-anim="rise" style="--d:300ms">
+          <span class="faq__num" aria-hidden="true">06</span>
+          <div>
+            <button class="faq__q" id="faq-q6" type="button" aria-expanded="false" aria-controls="faq-a6">
+              Do I need to prepare anything for the trial?
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg>
+            </button>
+            <div class="faq__a" id="faq-a6" role="region" aria-labelledby="faq-q6">
+              <div><p>Nothing at all. Come as you are, with whatever level you have. It genuinely helps me more to hear you speak unprepared than to hear a paragraph you rehearsed.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="faq__empty" id="faq-empty" hidden>No question matches that. Try another word — or just ask me directly in the form below.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- Goals                                                                 -->
+<!-- ===================================================================== -->
+<section class="band band--tight">
+  <div class="shell">
+    <div class="reveal" data-anim="rise"><span class="eyebrow">Ready to start?</span></div>
+    <div class="reveal" data-anim="slide" style="--d:90ms">
+      <h2 class="display" style="margin-top:20px">Let's Talk About Your Goals</h2>
+    </div>
+    <div class="reveal" data-anim="wipe" style="--d:180ms">
+      <div class="goals__panel">
+        <p>Book a free 25-minute consultation, and we'll figure out what you need and whether we're a good fit.</p>
+        <a class="btn" href="#contact">Book Free Trial</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- Contact                                                               -->
+<!-- ===================================================================== -->
+<section class="band contact" id="contact">
+  <div class="shell">
+    <div class="contact__card">
+      <div class="contact__grid">
+        <div class="reveal" data-anim="slide">
+          <h2 class="display">Get in Touch</h2>
+        </div>
+
+        <form class="form reveal" data-anim="rise" style="--d:120ms" id="contact-form" novalidate>
+          <div class="form__row">
+            <label class="field">
+              <span>First name *</span>
+              <input type="text" name="first" autocomplete="given-name" required>
+            </label>
+            <label class="field">
+              <span>Last name</span>
+              <input type="text" name="last" autocomplete="family-name">
+            </label>
+          </div>
+          <label class="field">
+            <span>Email *</span>
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+          <label class="field">
+            <span>What's on your mind?</span>
+            <textarea name="message" rows="4"></textarea>
+          </label>
+          <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+          <button class="btn btn--block" type="submit">Submit your question</button>
+          <p class="form__note">Not wired to a mailbox yet — connect it to <span class="ph">[your form service, e.g. Formspree or Netlify Forms]</span> before going live.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================================================================== -->
+<!-- Footer                                                                -->
+<!-- ===================================================================== -->
+<footer class="footer">
+  <div class="shell">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <span class="brand__dot" aria-hidden="true"></span>
+        Lucía Serrano
+      </div>
+
+      <nav aria-labelledby="f-menu">
+        <h4 id="f-menu">Menu</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@example.com"><span class="ph">[your@email.com]</span></a></li>
+          <li><p><span class="ph">[+34 000 000 000]</span></p></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Based in</h4>
+        <ul>
+          <li><p>Valencia, Spain</p></li>
+          <li><p>Lessons online, <span class="ph">[time zones you cover]</span></p></li>
+        </ul>
+      </div>
+
+      <nav aria-labelledby="f-social">
+        <h4 id="f-social">Social</h4>
+        <ul>
+          <li><a href="#"><span class="ph">[Instagram]</span></a></li>
+          <li><a href="#"><span class="ph">[LinkedIn]</span></a></li>
+          <li><a href="#"><span class="ph">[Preply / italki]</span></a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer__base">
+      <p>© <span id="year">2026</span> Lucía Serrano. English lessons, online.</p>
+      <p><a href="#">Privacy policy</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =============================================================================
+   Lucía Serrano — English tutor
+   Scroll reveals, sticky header, mobile nav, process rows, FAQ accordion,
+   FAQ search, googly-eyed flower, contact form.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* --- Scroll reveals ---------------------------------------------------- */
+  // Elements carry data-anim (slide | wipe | rise | zoom) and an optional
+  // --d stagger. The observer only adds .is-in; all timing lives in CSS.
+  var revealables = document.querySelectorAll(".reveal");
+
+  if (reduced || !("IntersectionObserver" in window)) {
+    revealables.forEach(function (el) { el.classList.add("is-in"); });
+  } else {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        revealObserver.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.12 });
+
+    revealables.forEach(function (el) { revealObserver.observe(el); });
+  }
+
+  /* --- Sticky header ----------------------------------------------------- */
+  var header = document.getElementById("header");
+  var onScroll = function () {
+    header.classList.toggle("is-stuck", window.scrollY > 12);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* --- Mobile navigation ------------------------------------------------- */
+  var toggle = document.querySelector(".nav__toggle");
+  var links = document.getElementById("nav-links");
+
+  toggle.addEventListener("click", function () {
+    var open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!open));
+    links.classList.toggle("is-open", !open);
+  });
+
+  links.addEventListener("click", function (event) {
+    if (!event.target.closest("a")) return;
+    toggle.setAttribute("aria-expanded", "false");
+    links.classList.remove("is-open");
+  });
+
+  /* --- Section highlighting in the nav ----------------------------------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav__link[href^='#']"));
+  var sections = navLinks
+    .map(function (link) { return document.querySelector(link.getAttribute("href")); })
+    .filter(Boolean);
+
+  if ("IntersectionObserver" in window && sections.length) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(function (link) {
+          link.classList.toggle(
+            "is-active",
+            link.getAttribute("href") === "#" + entry.target.id
+          );
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+
+    sections.forEach(function (section) { spy.observe(section); });
+  }
+
+  /* --- How it works: carry the hover state onto touch -------------------- */
+  // The navy band is emphasis, not disclosure — every row's text is always
+  // readable. :hover covers pointers; tapping gives touch users the same.
+  var steps = Array.prototype.slice.call(document.querySelectorAll(".step"));
+
+  steps.forEach(function (step) {
+    step.addEventListener("click", function () {
+      steps.forEach(function (other) {
+        other.classList.toggle("is-open", other === step);
+      });
+    });
+  });
+
+  /* --- FAQ accordion ----------------------------------------------------- */
+  var faqButtons = Array.prototype.slice.call(document.querySelectorAll(".faq__q"));
+
+  faqButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var item = button.closest(".faq__item");
+      var isOpen = button.getAttribute("aria-expanded") === "true";
+
+      faqButtons.forEach(function (other) {
+        other.setAttribute("aria-expanded", "false");
+        other.closest(".faq__item").classList.remove("is-open");
+      });
+
+      if (!isOpen) {
+        button.setAttribute("aria-expanded", "true");
+        item.classList.add("is-open");
+      }
+    });
+  });
+
+  /* --- FAQ search -------------------------------------------------------- */
+  var search = document.getElementById("faq-search");
+  var empty = document.getElementById("faq-empty");
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll(".faq__item"));
+
+  search.addEventListener("input", function () {
+    var query = search.value.trim().toLowerCase();
+    var matches = 0;
+
+    faqItems.forEach(function (item) {
+      var hit = !query || item.textContent.toLowerCase().indexOf(query) !== -1;
+      item.hidden = !hit;
+      if (hit) matches++;
+    });
+
+    empty.hidden = matches !== 0;
+  });
+
+  /* --- Googly eyes on the flower ----------------------------------------- */
+  var flower = document.getElementById("flower");
+  var pupils = flower ? flower.querySelectorAll(".flower__pupil") : [];
+
+  if (flower && pupils.length && !reduced && window.matchMedia("(pointer: fine)").matches) {
+    window.addEventListener("mousemove", function (event) {
+      var box = flower.getBoundingClientRect();
+      var angle = Math.atan2(
+        event.clientY - (box.top + box.height / 2),
+        event.clientX - (box.left + box.width / 2)
+      );
+      var x = Math.cos(angle) * 3.2;
+      var y = Math.sin(angle) * 3.2;
+
+      pupils.forEach(function (pupil) {
+        pupil.setAttribute("transform", "translate(" + x.toFixed(2) + " " + y.toFixed(2) + ")");
+      });
+    }, { passive: true });
+  }
+
+  /* --- Contact form ------------------------------------------------------ */
+  // No backend yet: validate, then tell the visitor how to reach Lucía.
+  var form = document.getElementById("contact-form");
+  var status = document.getElementById("form-status");
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    if (!form.checkValidity()) {
+      status.textContent = "Please add your first name and a valid email address.";
+      var firstInvalid = form.querySelector(":invalid");
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    status.textContent =
+      "Thanks — this form isn't connected to a mailbox yet. Hook it up to a form service, or email Lucía directly for now.";
+  });
+
+  /* --- Footer year ------------------------------------------------------- */
+  var year = document.getElementById("year");
+  if (year) year.textContent = String(new Date().getFullYear());
+})();
+
+</script>
