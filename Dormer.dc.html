@@ -1,0 +1,272 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo:wght@400;500;600;700&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Archivo, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4 { margin: 0; font-family: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 500; letter-spacing: -0.022em; line-height: 1.06; text-wrap: balance; }
+    p { margin: 0; text-wrap: pretty; }
+    a { color: #16150F; text-decoration: none; }
+    a:hover { color: #6B6455; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    button { font-family: inherit; border: 0; cursor: pointer; }
+    .gx-slot { position: relative; overflow: hidden; }
+    .gx-slot::after { content: ""; position: absolute; inset: 10px; pointer-events: none; border: 1px dashed rgba(247,244,236,0.32); }
+  </style>
+</helmet>
+
+<div style="background: #0E0D0B; padding: 20px; font-size: 15px; color: #16150F;">
+<div style="background: #F7F4EC; border-radius: 26px; overflow: hidden;">
+
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 46px; border-bottom: 1px solid #E3DFD2;">
+    <div style="display: flex; align-items: center; gap: 11px;">
+      <svg width="24" height="24" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M3 12.5 13 4l10 8.5" stroke="#16150F" stroke-width="2.2" stroke-linecap="square"/><path d="M6.5 12v9.5h13V12" stroke="#16150F" stroke-width="2.2"/></svg>
+      <span style="font-family: 'Space Grotesk', Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.03em;">GABS</span>
+    </div>
+    <nav style="display: flex; align-items: center; gap: 26px;">
+      <a href="#" style="font-size: 13.5px; font-weight: 500;">Before &amp; after</a>
+      <a href="#" style="font-size: 13.5px; font-weight: 500; border-bottom: 2px solid #EFBF2B; padding-bottom: 2px;">Loft types</a>
+      <a href="#" style="font-size: 13.5px; font-weight: 500;">Process</a>
+      <a href="#" style="font-size: 13.5px; font-weight: 500;">Reviews</a>
+      <a href="#quote" style="background: #16150F; color: #F7F4EC; font-size: 13.5px; font-weight: 600; padding: 11px 20px; border-radius: 999px;">[YOUR PHONE]</a>
+    </nav>
+  </div>
+
+  <!-- HERO -->
+  <div style="display: grid; grid-template-columns: 1fr 1.06fr;">
+    <div style="padding: 44px 46px 48px; display: flex; flex-direction: column; gap: 22px; justify-content: center;">
+      <div style="display: flex; align-items: center; gap: 9px; font-size: 12.5px; color: rgba(22,21,15,0.5);">
+        <a href="#" style="color: rgba(22,21,15,0.5);">Home</a><span>/</span><a href="#" style="color: rgba(22,21,15,0.5);">Loft types</a><span>/</span><span style="color: #16150F; font-weight: 600;">Rear dormer</span>
+      </div>
+      <div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(22,21,15,0.5); font-weight: 600;">— — Loft type 01 of 05 — —</div>
+      <h1 style="font-size: 52px; max-width: 13ch;">The rear dormer. The one most London terraces are built for.</h1>
+      <p style="font-size: 16px; line-height: 1.62; color: rgba(22,21,15,0.72); max-width: 46ch;">A flat-roofed box off the back slope that turns the whole roof into a floor. It is the conversion we build most weeks of the year, and on a standard terrace it usually needs no planning application at all.</p>
+      <div style="display: flex; gap: 26px; align-items: center; flex-wrap: wrap; padding: 18px 0; border-top: 1px solid #E3DFD2; border-bottom: 1px solid #E3DFD2;">
+        <div style="display: flex; flex-direction: column; gap: 3px;"><span style="font-family: 'Space Grotesk', Helvetica, Arial, sans-serif; font-size: 26px; font-weight: 500; letter-spacing: -0.03em;">£[  ]</span><span style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(22,21,15,0.5); font-weight: 600;">Typical from</span></div>
+        <div style="width: 1px; height: 38px; background: #E3DFD2;"></div>
+        <div style="display: flex; flex-direction: column; gap: 3px;"><span style="font-family: 'Space Grotesk', Helvetica, Arial, sans-serif; font-size: 26px; font-weight: 500; letter-spacing: -0.03em;">[6–8]</span><span style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(22,21,15,0.5); font-weight: 600;">Weeks on site</span></div>
+        <div style="width: 1px; height: 38px; background: #E3DFD2;"></div>
+        <div style="display: flex; flex-direction: column; gap: 3px;"><span style="font-family: 'Space Grotesk', Helvetica, Arial, sans-serif; font-size: 26px; font-weight: 500; letter-spacing: -0.03em;">Usually none</span><span style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(22,21,15,0.5); font-weight: 600;">Planning application</span></div>
+      </div>
+      <a href="#quote" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; background: #16150F; color: #F7F4EC; padding: 16px 26px; border-radius: 999px; font-size: 15px; font-weight: 600;">Check if my roof takes one <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M2.5 10.5 10.5 2.5M4.5 2.5h6v6" stroke="#F7F4EC" stroke-width="1.7" stroke-linecap="square"/></svg></a>
+    </div>
+    <div class="gx-slot" style="background: linear-gradient(155deg, #2A2822, #16150F); min-height: 470px; display: flex; align-items: flex-end; padding: 24px;">
+      <svg viewBox="0 0 740 470" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.34;" aria-hidden="true">
+        <g stroke="#EFBF2B" stroke-width="1.4" fill="none">
+          <path d="M90 330 370 150l280 180"/><path d="M140 316v130M600 316v130"/><path d="M60 446h620"/>
+          <path d="M250 190h240v140H250z"/><path d="M290 214h70v92h-70zM380 214h70v92h-70z"/>
+          <path d="M250 190v-26h240v26" stroke-dasharray="5 7"/>
+          <path d="M0 110h740" stroke-dasharray="5 10" opacity="0.5"/>
+        </g>
+      </svg>
+      <span style="position: relative; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(247,244,236,0.6);">[FOTO-SLOT · 740×470] Finished rear dormer from the garden, whole rear elevation in frame</span>
+    </div>
+  </div>
+
+  <!-- QUALIFY / DISQUALIFY -->
+  <div style="padding: 66px 46px 60px;">
+    <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 30px;">
+      <div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(22,21,15,0.5); font-weight: 600;">— — Before you get excited — —</div>
+      <h2 style="font-size: 40px; max-width: 20ch;">Is a rear dormer even right for your roof?</h2>
+      <p style="font-size: 15.5px; line-height: 1.62; color: rgba(22,21,15,0.62); max-width: 62ch;">We would rather you ruled yourself out here than found out from a surveyor eight weeks in. Read the right-hand column first.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px;">
+      <div style="border-radius: 20px; padding: 32px 30px; background: {{accent}};">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.6" stroke="#16150F" stroke-width="1.5"/><path d="m6.2 10.3 2.6 2.6 5-5.6" stroke="#16150F" stroke-width="1.8" stroke-linecap="square"/></svg>
+          <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700;">It usually works if</span>
+        </div>
+        <ul style="display: flex; flex-direction: column; gap: 14px;">
+          <li style="font-size: 15px; line-height: 1.55; color: rgba(22,21,15,0.82); padding-left: 20px; position: relative;"><span style="position: absolute; left: 0; top: 8px; width: 7px; height: 7px; background: #16150F;"></span>Your ridge height is about 2.2 m or more — we measure it on the first visit, in front of you.</li>
+          <li style="font-size: 15px; line-height: 1.55; color: rgba(22,21,15,0.82); padding-left: 20px; position: relative;"><span style="position: absolute; left: 0; top: 8px; width: 7px; height: 7px; background: #16150F;"></span>You have a pitched roof at the back with usable slope, not an existing flat roof.</li>
+          <li style="font-size: 15px; line-height: 1.55; color: rgba(22,21,15,0.82); padding-left: 20px; position: relative;"><span style="position: absolute; left: 0; top: 8px; width: 7px; height: 7px; background: #16150F;"></span>You are in a terrace or semi, outside a conservation area.</li>
+          <li style="font-size: 15px; line-height: 1.55; color: rgba(22,21,15,0.82); padding-left: 20px; position: relative;"><span style="position: absolute; left: 0; top: 8px; width: 7px; height: 7px; background: #16150F;"></span>There is somewhere sensible on the floor below for the new staircase to land.</li>
+        </ul>
+      </div>
+      <div style="border: 1px solid #DCD7C8; border-radius: 20px; padding: 32px 30px; background: #F1EDE2;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.6" stroke="rgba(22,21,15,0.6)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="rgba(22,21,15,0.6)" stroke-width="1.7" stroke-linecap="square"/></svg>
+          <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: rgba(22,21,15,0.62);">It usually does not if</span>
+        </div>
+        <ul style="display: flex; flex-direction: column; gap: 14px;">
+          <li style="font-size: 15px; line-height: 1.55; color: rgba(22,21,15,0.66); padding-left: 20px; position: relative;"><span style="position: absolute; left: 0; top: 8px; width: 7px; height: 7px; background: rgba(22,21,15,0.3);"></span>Head height is under about 2.2 m. Then it is a mansard, or it is nothing — and we will tell you which.</li>
+          <li style="font-size: 15px; line-height: 1.55; color: rgba(22,21,15,0.66); padding-left: 20px; position: relative;"><span style="position: absolute; left: 0; top: 8px; width: 7px; height: 7px; background: rgba(22,21,15,0.3);"></span>The house is listed or sits in a conservation area — possible, but it becomes a planning job.</li>
+          <li style="font-size: 15px; line-height: 1.55; color: rgba(22,21,15,0.66); padding-left: 20px; position: relative;"><span style="position: absolute; left: 0; top: 8px; width: 7px; height: 7px; background: rgba(22,21,15,0.3);"></span>The loft has already been converted, or a previous extension used up the volume allowance.</li>
+          <li style="font-size: 15px; line-height: 1.55; color: rgba(22,21,15,0.66); padding-left: 20px; position: relative;"><span style="position: absolute; left: 0; top: 8px; width: 7px; height: 7px; background: rgba(22,21,15,0.3);"></span>You are in a flat or a maisonette — the freehold and lease make it a different conversation.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT IS IN THE PRICE -->
+  <div style="background: #16150F; padding: 66px 46px 70px;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 34px;">
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(247,244,236,0.5); font-weight: 600;">— — No small print — —</div>
+        <h2 style="font-size: 40px; color: #F7F4EC; max-width: 18ch;">Exactly what the number covers — and what it does not.</h2>
+      </div>
+      <p style="font-size: 15px; line-height: 1.62; color: rgba(247,244,236,0.55); max-width: 40ch; padding-bottom: 4px;">The cheap quote you got somewhere else is cheap because half of this column is missing from it. Compare line by line.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px;">
+      <div style="border: 1px solid rgba(247,244,236,0.16); border-radius: 18px; padding: 30px 28px;">
+        <div style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: {{accent}}; margin-bottom: 20px;">Included in the fixed price</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px;">
+          <span style="font-size: 14.5px; line-height: 1.5; color: rgba(247,244,236,0.82);">Architectural drawings</span>
+          <span style="font-size: 14.5px; line-height: 1.5; color: rgba(247,244,236,0.82);">Structural calculations</span>
+          <span style="font-size: 14.5px; line-height: 1.5; color: rgba(247,244,236,0.82);">Building Control application</span>
+          <span style="font-size: 14.5px; line-height: 1.5; color: rgba(247,244,236,0.82);">Completion certificate</span>
+          <span style="font-size: 14.5px; line-height: 1.5; color: rgba(247,244,236,0.82);">Party Wall notices &amp; admin</span>
+          <span style="font-size: 14.5px; line-height: 1.5; color: rgba(247,244,236,0.82);">Scaffold, skips, waste removal</span>
+          <span style="font-size: 14.5px; line-height: 1.5; color: rgba(247,244,236,0.82);">Steels and floor joists</span>
+          <span style="font-size: 14.5px; line-height: 1.5; color: rgba(247,244,236,0.82);">Insulation to current regs</span>
+          <span style="font-size: 14.5px; line-height: 1.5; color: rgba(247,244,236,0.82);">Staircase, matching your existing</span>
+          <span style="font-size: 14.5px; line-height: 1.5; color: rgba(247,244,236,0.82);">Fire doors, alarms, escape window</span>
+          <span style="font-size: 14.5px; line-height: 1.5; color: rgba(247,244,236,0.82);">Plastering and second fix</span>
+          <span style="font-size: 14.5px; line-height: 1.5; color: rgba(247,244,236,0.82);">Decoration throughout</span>
+          <span style="font-size: 14.5px; line-height: 1.5; color: rgba(247,244,236,0.82);">Shower room: [YOUR SPEC]</span>
+          <span style="font-size: 14.5px; line-height: 1.5; color: rgba(247,244,236,0.82);">Making good downstairs</span>
+        </div>
+      </div>
+      <div style="border: 1px solid rgba(247,244,236,0.16); border-radius: 18px; padding: 30px 28px;">
+        <div style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: rgba(247,244,236,0.5); margin-bottom: 20px;">Not included — said up front</div>
+        <ul style="display: flex; flex-direction: column; gap: 15px;">
+          <li style="font-size: 14.5px; line-height: 1.55; color: rgba(247,244,236,0.6);">Party Wall surveyor's fee, only if a neighbour dissents — typically £[  ]</li>
+          <li style="font-size: 14.5px; line-height: 1.55; color: rgba(247,244,236,0.6);">Planning application fee, only if your address needs one — £[  ]</li>
+          <li style="font-size: 14.5px; line-height: 1.55; color: rgba(247,244,236,0.6);">Fitted wardrobes and furniture beyond [YOUR SPEC]</li>
+          <li style="font-size: 14.5px; line-height: 1.55; color: rgba(247,244,236,0.6);">Anything you decide to add once we have started — priced and signed before it happens</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICE TIERS -->
+  <div style="padding: 66px 46px 60px;">
+    <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px;">
+      <h2 style="font-size: 40px; max-width: 20ch;">Three specs. Same structure underneath.</h2>
+      <p style="font-size: 15.5px; line-height: 1.62; color: rgba(22,21,15,0.62); max-width: 58ch;">The steels, the insulation and the staircase do not change. What changes is what you put in the room.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start;">
+      <div style="border: 1px solid #DCD7C8; border-radius: 20px; padding: 30px 28px; background: #FBF9F3; display: flex; flex-direction: column; gap: 16px;">
+        <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: rgba(22,21,15,0.5);">Essential</span>
+        <span style="font-family: 'Space Grotesk', Helvetica, Arial, sans-serif; font-size: 38px; font-weight: 500; letter-spacing: -0.035em;">£[  ]</span>
+        <p style="font-size: 14px; line-height: 1.58; color: rgba(22,21,15,0.62);">One double bedroom, no en-suite, standard finish. The cheapest honest way to add a room.</p>
+        <ul style="display: flex; flex-direction: column; gap: 9px; padding-top: 6px; border-top: 1px solid #E3DFD2;">
+          <li style="font-size: 13.5px; color: rgba(22,21,15,0.7);">Full structure and staircase</li>
+          <li style="font-size: 13.5px; color: rgba(22,21,15,0.7);">[2] rooflights</li>
+          <li style="font-size: 13.5px; color: rgba(22,21,15,0.7);">Decoration in [YOUR SPEC]</li>
+        </ul>
+      </div>
+      <div style="border-radius: 20px; padding: 30px 28px; background: {{accent}}; display: flex; flex-direction: column; gap: 16px; position: relative;">
+        <span style="position: absolute; top: -12px; left: 28px; background: #16150F; color: {{accent}}; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; padding: 6px 12px; border-radius: 999px;">What most people choose</span>
+        <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: rgba(22,21,15,0.6);">Bedroom + shower room</span>
+        <span style="font-family: 'Space Grotesk', Helvetica, Arial, sans-serif; font-size: 38px; font-weight: 500; letter-spacing: -0.035em;">£[  ]</span>
+        <p style="font-size: 14px; line-height: 1.58; color: rgba(22,21,15,0.78);">The one that actually solves the morning queue for the bathroom. This is [  ]% of what we build.</p>
+        <ul style="display: flex; flex-direction: column; gap: 9px; padding-top: 6px; border-top: 1px solid rgba(22,21,15,0.2);">
+          <li style="font-size: 13.5px; color: rgba(22,21,15,0.82);">Everything in Essential</li>
+          <li style="font-size: 13.5px; color: rgba(22,21,15,0.82);">Shower room, [YOUR SPEC]</li>
+          <li style="font-size: 13.5px; color: rgba(22,21,15,0.82);">[3] rooflights and eaves storage</li>
+          <li style="font-size: 13.5px; color: rgba(22,21,15,0.82);">Built-in wardrobe run</li>
+        </ul>
+      </div>
+      <div style="border: 1px solid #DCD7C8; border-radius: 20px; padding: 30px 28px; background: #FBF9F3; display: flex; flex-direction: column; gap: 16px;">
+        <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: rgba(22,21,15,0.5);">Full spec</span>
+        <span style="font-family: 'Space Grotesk', Helvetica, Arial, sans-serif; font-size: 38px; font-weight: 500; letter-spacing: -0.035em;">£[  ]</span>
+        <p style="font-size: 14px; line-height: 1.58; color: rgba(22,21,15,0.62);">Principal bedroom with en-suite and dressing area. Usually the one people regret not doing.</p>
+        <ul style="display: flex; flex-direction: column; gap: 9px; padding-top: 6px; border-top: 1px solid #E3DFD2;">
+          <li style="font-size: 13.5px; color: rgba(22,21,15,0.7);">Everything above</li>
+          <li style="font-size: 13.5px; color: rgba(22,21,15,0.7);">En-suite with [YOUR SPEC]</li>
+          <li style="font-size: 13.5px; color: rgba(22,21,15,0.7);">Dressing area or study nook</li>
+          <li style="font-size: 13.5px; color: rgba(22,21,15,0.7);">[YOUR PREMIUM FINISH]</li>
+        </ul>
+      </div>
+    </div>
+    <p style="font-size: 12.5px; color: rgba(22,21,15,0.45); margin-top: 16px;">Ranges, not quotes. Your fixed number comes after we have seen the roof — put real figures in all three before this page goes live.</p>
+  </div>
+
+  <!-- WEEK BY WEEK -->
+  <div style="padding: 0 46px 62px;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 30px;">
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(22,21,15,0.5); font-weight: 600;">— — Week by week — —</div>
+        <h2 style="font-size: 40px; max-width: 18ch;">Eight weeks, and you know what each one sounds like.</h2>
+      </div>
+      <p style="font-size: 15px; line-height: 1.62; color: rgba(22,21,15,0.62); max-width: 38ch; padding-bottom: 4px;">Only one week is genuinely disruptive. It is marked, and we fix the date with you before the scaffold goes up.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: #E3DFD2; border: 1px solid #E3DFD2;">
+      <div style="background: #F7F4EC; padding: 24px 22px 26px; display: flex; flex-direction: column; gap: 10px;"><span style="font-family: 'Space Grotesk', Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em;">WEEK 1</span><h3 style="font-size: 18px;">Scaffold and opening up</h3><p style="font-size: 13.5px; line-height: 1.58; color: rgba(22,21,15,0.62);">Scaffold up, roof opened at the back, dormer frame built and made weathertight the same week.</p></div>
+      <div style="background: #F7F4EC; padding: 24px 22px 26px; display: flex; flex-direction: column; gap: 10px;"><span style="font-family: 'Space Grotesk', Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em;">WEEK 2</span><h3 style="font-size: 18px;">Structure</h3><p style="font-size: 13.5px; line-height: 1.58; color: rgba(22,21,15,0.62);">Steels in, new floor joists across them. The noisiest two days of the whole job are in here.</p></div>
+      <div style="background: #F7F4EC; padding: 24px 22px 26px; display: flex; flex-direction: column; gap: 10px;"><span style="font-family: 'Space Grotesk', Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em;">WEEK 3</span><h3 style="font-size: 18px;">Weathertight</h3><p style="font-size: 13.5px; line-height: 1.58; color: rgba(22,21,15,0.62);">Roof finished, windows and rooflights in, cladding on. From here the weather stops mattering.</p></div>
+      <div style="background: #F7F4EC; padding: 24px 22px 26px; display: flex; flex-direction: column; gap: 10px;"><span style="font-family: 'Space Grotesk', Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em;">WEEK 4</span><h3 style="font-size: 18px;">First fix</h3><p style="font-size: 13.5px; line-height: 1.58; color: rgba(22,21,15,0.62);">Electrics, plumbing and insulation. Building Control's first inspection lands about here.</p></div>
+      <div style="background: #F7F4EC; padding: 24px 22px 26px; display: flex; flex-direction: column; gap: 10px;"><span style="font-family: 'Space Grotesk', Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em;">WEEK 5</span><h3 style="font-size: 18px;">Plastering</h3><p style="font-size: 13.5px; line-height: 1.58; color: rgba(22,21,15,0.62);">Boarded and skimmed. This is the week it stops looking like a building site and starts looking like a room.</p></div>
+      <div style="background: {{accent}}; padding: 24px 22px 26px; display: flex; flex-direction: column; gap: 10px;"><span style="font-family: 'Space Grotesk', Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em;">WEEK 6 · THE DISRUPTIVE ONE</span><h3 style="font-size: 18px;">Staircase and break-through</h3><p style="font-size: 13.5px; line-height: 1.58; color: rgba(22,21,15,0.78);">We open the ceiling below and fit the stairs. Dust screens up, [3–5] days, date agreed with you in advance.</p></div>
+      <div style="background: #F7F4EC; padding: 24px 22px 26px; display: flex; flex-direction: column; gap: 10px;"><span style="font-family: 'Space Grotesk', Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em;">WEEK 7</span><h3 style="font-size: 18px;">Second fix</h3><p style="font-size: 13.5px; line-height: 1.58; color: rgba(22,21,15,0.62);">Doors, skirting, sockets, the shower room fitted and tiled. Fire alarms tested and certified.</p></div>
+      <div style="background: #F7F4EC; padding: 24px 22px 26px; display: flex; flex-direction: column; gap: 10px;"><span style="font-family: 'Space Grotesk', Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em;">WEEK 8</span><h3 style="font-size: 18px;">Decoration and sign-off</h3><p style="font-size: 13.5px; line-height: 1.58; color: rgba(22,21,15,0.62);">Painted, cleaned, Building Control final inspection, certificate issued, scaffold down.</p></div>
+    </div>
+  </div>
+
+  <!-- PERMITTED DEVELOPMENT -->
+  <div style="margin: 0 46px 62px; border-radius: 22px; background: #F1EDE2; border: 1px solid #DCD7C8; padding: 46px 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;">
+    <div style="display: flex; flex-direction: column; gap: 18px;">
+      <div style="display: flex; gap: 5px;" aria-hidden="true"><div style="width: 12px; height: 12px; background: #16150F;"></div><div style="width: 12px; height: 12px; background: {{accent}};"></div></div>
+      <h2 style="font-size: 34px; max-width: 17ch;">Why most rear dormers need no planning application</h2>
+      <p style="font-size: 15.5px; line-height: 1.65; color: rgba(22,21,15,0.7);">England gives you a volume allowance to build into your own roof without asking permission — commonly 40 m³ on a terrace and 50 m³ on a semi or detached house. A standard rear dormer usually fits inside it, which is why the whole thing can start in weeks rather than months.</p>
+      <p style="font-size: 15px; line-height: 1.65; color: rgba(22,21,15,0.6);">The catches are real, though: conservation areas, previous extensions that already ate the allowance, and a handful of borough-specific rules. We check your address against your borough before quoting and put the answer in writing.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <div style="background: #F7F4EC; border-radius: 14px; padding: 20px 22px; display: flex; justify-content: space-between; align-items: center; gap: 20px;"><span style="font-size: 14.5px; color: rgba(22,21,15,0.72);">Volume allowance, terraced house</span><span style="font-family: 'Space Grotesk', Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 500; letter-spacing: -0.03em;">40 m³</span></div>
+      <div style="background: #F7F4EC; border-radius: 14px; padding: 20px 22px; display: flex; justify-content: space-between; align-items: center; gap: 20px;"><span style="font-size: 14.5px; color: rgba(22,21,15,0.72);">Volume allowance, semi or detached</span><span style="font-family: 'Space Grotesk', Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 500; letter-spacing: -0.03em;">50 m³</span></div>
+      <div style="background: #F7F4EC; border-radius: 14px; padding: 20px 22px; display: flex; justify-content: space-between; align-items: center; gap: 20px;"><span style="font-size: 14.5px; color: rgba(22,21,15,0.72);">Typical rear dormer on a terrace</span><span style="font-family: 'Space Grotesk', Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 500; letter-spacing: -0.03em;">[  ] m³</span></div>
+      <div style="background: #16150F; border-radius: 14px; padding: 20px 22px; display: flex; justify-content: space-between; align-items: center; gap: 20px;"><span style="font-size: 14.5px; color: rgba(247,244,236,0.75);">We confirm yours before quoting</span><span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: {{accent}};">In writing</span></div>
+    </div>
+  </div>
+
+  <!-- FAQ (3) -->
+  <div style="padding: 0 46px 62px;">
+    <h2 style="font-size: 40px; margin-bottom: 28px; max-width: 20ch;">Three things people ask about dormers specifically.</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;">
+      <div style="border: 1px solid #DCD7C8; border-radius: 18px; padding: 28px 26px; background: #FBF9F3; display: flex; flex-direction: column; gap: 12px;">
+        <h3 style="font-size: 20px;">Will it look like a box stuck on the back?</h3>
+        <p style="font-size: 14.5px; line-height: 1.62; color: rgba(22,21,15,0.66);">It can, when it is built to the cheapest spec. What stops it is setting the cheeks back from the party walls, keeping the window proportions in line with the floor below, and cladding rather than rendering. We show you the elevation drawing before anything is ordered.</p>
+      </div>
+      <div style="border: 1px solid #DCD7C8; border-radius: 18px; padding: 28px 26px; background: #FBF9F3; display: flex; flex-direction: column; gap: 12px;">
+        <h3 style="font-size: 20px;">How much room do I lose downstairs to the stairs?</h3>
+        <p style="font-size: 14.5px; line-height: 1.62; color: rgba(22,21,15,0.66);">On most terraces the new flight sits over the existing one and costs you a corner of the back bedroom — not the whole room. We mark it out on your floor with tape at the survey so you can stand in it before you decide.</p>
+      </div>
+      <div style="border: 1px solid #DCD7C8; border-radius: 18px; padding: 28px 26px; background: #FBF9F3; display: flex; flex-direction: column; gap: 12px;">
+        <h3 style="font-size: 20px;">Is it warm up there in winter?</h3>
+        <p style="font-size: 14.5px; line-height: 1.62; color: rgba(22,21,15,0.66);">Warmer than the rest of the house, usually. Building Regulations insulation is far beyond anything in a Victorian roof, and the room sits on top of your existing heating. Whether you need an extra radiator or not, we size it on the survey.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div id="quote" style="background: #16150F; padding: 56px 46px 60px; display: flex; align-items: center; justify-content: space-between; gap: 48px;">
+    <div style="display: flex; flex-direction: column; gap: 18px;">
+      <h2 style="font-size: 42px; color: #F7F4EC; max-width: 17ch;">Send us a postcode. We will tell you if your roof takes a dormer.</h2>
+      <p style="font-size: 15.5px; line-height: 1.6; color: rgba(247,244,236,0.6); max-width: 48ch;">Before anyone visits, before anyone quotes. If the answer is no, we say so — that call takes two minutes and costs you nothing.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px; flex: none; width: 340px;">
+      <input type="text" placeholder="Your postcode" aria-label="Your postcode" style="background: rgba(247,244,236,0.07); border: 1px solid rgba(247,244,236,0.2); border-radius: 999px; padding: 16px 22px; font-family: Archivo, Arial, sans-serif; font-size: 15px; color: #F7F4EC;">
+      <button type="button" style="background: {{accent}}; color: #16150F; padding: 16px 28px; border-radius: 999px; font-size: 15px; font-weight: 700;">Check my roof</button>
+      <span style="font-size: 12.5px; color: rgba(247,244,236,0.42); text-align: center;">No email needed. One call, then we leave you alone.</span>
+    </div>
+  </div>
+
+</div>
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#EFBF2B","options":["#EFBF2B","#E4712B","#A8B48A","#C9C3B4"],"section":"Brand"},"$preview":{"width":1440,"height":5100}}'>
+class Component extends DCLogic {
+  renderVals() { return { accent: this.props.accent || '#EFBF2B' }; }
+}
+</script>
+</body>
+</html>

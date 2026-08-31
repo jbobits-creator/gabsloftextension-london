@@ -13,10 +13,20 @@ Published canvas: <https://claude.ai/code/artifact/d6ca73e0-be40-4976-a911-b947d
 | `MobileA.dc.html` | Direction A, mobile 390. |
 | `DirectionB.dc.html` | Direction B — Warm Craft, desktop 1440. Parchment / espresso / orange, Saira Condensed + Karla, paper grain. |
 | `MobileB.dc.html` | Direction B, mobile 390. |
-| `canvas.json` | Canvas layout, artboard titles and the four briefing notes. |
+| `Dormer.dc.html` | Service detail — rear dormer. The template for all five loft types. |
+| `About.dc.html` | About & crew. |
+| `Quote.dc.html` | Quote flow — working three-step form with reassurance rail. |
+| `ThankYou.dc.html` | Post-conversion thank-you page. |
+| `canvas.json` | Two-page canvas layout, artboard titles and the six briefing notes. |
 
-Both desktop artboards are interactive: the before/after comparison drags, the FAQ rows open.
-Each carries two tweak levers — the brand accent colour and an on/off switch for the scarcity band.
+The canvas has two pages: **Landing pages — A & B** (the four artboards above the line)
+and **Subpages — Direction A** (the four below). The subpages are built in Direction A
+only; re-skinning them to B is a palette-and-type swap, not a structural change.
+
+Both landing-page artboards are interactive: the before/after comparison drags, the FAQ rows
+open. The quote flow steps through its three stages and its house-type pills select. Every
+artboard carries a brand-accent tweak; the landing pages add an on/off switch for the
+scarcity band.
 
 ## Shared section order (the sales-psychology spine)
 
@@ -30,6 +40,16 @@ Each carries two tweak levers — the brand accent colour and an on/off switch f
 8. Guarantee — risk reversal as its own block, immediately before the ask
 9. FAQ — objection handling, so nobody has to phone to find out
 10. Close — micro-conversion (postcode + phone), honest scarcity, contact details
+
+## Subpage rationale
+
+- **Service detail** disqualifies as loudly as it qualifies, and puts what the price excludes
+  next to what it includes — the competing cheap quote is cheap for reasons that belong here.
+- **About** answers the trade's real objection: who will be in my house for eight weeks.
+- **Quote flow** asks cheap questions first and contact details last, after two steps of
+  invested effort; email is explicitly optional.
+- **Thank you** kills post-decision doubt with times attached and seeds the neighbour referral
+  while goodwill is highest.
 
 ## Before this goes live
 
