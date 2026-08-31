@@ -1,0 +1,31 @@
+{
+  "artboards": [
+    { "file": "Main.dc.html",        "x": 0,    "y": 0, "w": 1440, "h": 7400, "title": "A — Bold Editorial · Desktop 1440", "is_interactive": true },
+    { "file": "MobileA.dc.html",     "x": 1560, "y": 0, "w": 390,  "h": 4400, "title": "A — Mobile 390" },
+    { "file": "DirectionB.dc.html",  "x": 2150, "y": 0, "w": 1440, "h": 9800, "title": "B — Warm Craft · Desktop 1440", "is_interactive": true },
+    { "file": "MobileB.dc.html",     "x": 3710, "y": 0, "w": 390,  "h": 4900, "title": "B — Mobile 390" }
+  ],
+  "annotations": [
+    {
+      "id": "brief",
+      "x": 0, "y": -880, "w": 680,
+      "text": "GABS LOFT EXTENSION — two complete website directions\n\nSame business, same sales-psychology structure, two different aesthetics — so the client picks a look, not a strategy.\n\nA — Bold Editorial: cream, ink and mustard, Space Grotesk + Archivo. Confident, urban, design-forward. Reads as the premium option.\n\nB — Warm Craft: parchment, espresso and orange, Saira Condensed + Karla, paper grain. Trade-trusted, warm, workwear. Reads as the safe pair of hands.\n\nBoth desktop pages are live: drag the before/after handle, open the FAQ rows. Both carry two tweak levers above the frame — the brand accent colour, and an on/off switch for the scarcity band so you can pitch it with and without.\n\nCopy is British English for London homeowners."
+    },
+    {
+      "id": "psychology",
+      "x": 740, "y": -880, "w": 680,
+      "text": "THE SALES-PSYCHOLOGY SPINE (identical in both)\n\n1. Hero — one offer, one CTA, risk reversal underneath it (\"45 min, fixed quote, no follow-up sales call\"). Lowers the cost of saying yes.\n\n2. Trust bar — guarantee, Building Control, Party Wall, liability cover. Authority before persuasion.\n\n3. Before & after — the transformation, draggable. The single strongest proof asset this trade owns.\n\n4. Move vs extend — loss aversion + anchoring. Stamp duty, agent fees and removals are the price of NOT buying; the loft looks cheap beside them.\n\n5. Loft types — price-from anchoring, and \"we tell you if the answer is no\" as a credibility move.\n\n6. Process — five named steps with durations. Kills ambiguity aversion, the real reason people stall.\n\n7. Reviews + crew — social proof plus \"we will give you an address, go and knock\". Falsifiable proof beats adjectives.\n\n8. Guarantee — risk reversal as its own block, right before the ask.\n\n9. FAQ — every objection answered so nobody has to phone to find out.\n\n10. Close — micro-conversion (postcode + phone, not a contact form), honest scarcity, contact details.\n\nOne primary action repeated the whole way down: book the free visit."
+    },
+    {
+      "id": "photos",
+      "x": 1480, "y": -880, "w": 680,
+      "text": "PHOTOS — WHAT I COULD NOT DO, AND WHAT TO DROP IN\n\nThe Facebook page is blocked by this environment's network policy, so I could not pull a single image from it. Every photo is a marked slot with the exact crop and subject written into it — nothing invented.\n\nWhat to pull from the Facebook album:\n• Hero — one finished dormer from the garden, landscape.\n• Before/after pair — the money shot. Shoot BEFORE and AFTER from the same spot, same lens, same wall in frame. The match is what does the selling; a mismatched pair reads as a different house.\n• 3 project thumbnails — dormer, hip-to-gable, mansard, each labelled with its area.\n• Loft types — steels going in with the roof open, and one finished dormer.\n• Crew — four head-and-shoulders shots, on site, not in a studio.\n• Gallery — steels, dormer frame, finished bedroom (wide), staircase, en-suite.\n• Review avatars — real faces if the clients agree, otherwise drop the avatar rather than use a stock face.\n\nTo place them: hand me the images and I will drop them into the artboards, or replace each slot in the canvas directly."
+    },
+    {
+      "id": "fill-in",
+      "x": 2220, "y": -880, "w": 680,
+      "text": "BEFORE THIS GOES LIVE — everything in [BRACKETS]\n\nI had no verified facts about this business beyond the name and that it does loft extensions in London, so every business-specific number is a bracket rather than an invention. Fill these in:\n\n• Phone, email, address, postcode, boroughs covered, company number, year established\n• Review score and review count, and which platform they are from\n• Lofts completed, years trading, % finished on the quoted price\n• Price-from figures for all five loft types, and the dormer cost range in the FAQ\n• Guarantee length, liability cover, accreditations (TrustMark / FMB / Checkatrade)\n• The late-delivery credit per week, and the snagging window\n• Both columns of the move-vs-extend comparison, for a realistic local house price\n• Survey slots left and intake months in the scarcity band\n\nTESTIMONIALS ARE DRAFT COPY. They are marked as such on the page. Replace them with real Google or Facebook reviews word for word, or delete the section — invented reviews are both a legal and a trust problem.\n\nThe scarcity band is only honest if the number is real. If it is not, switch it off with the tweak above the frame."
+    }
+  ],
+  "launch": { "view": "canvas" }
+}

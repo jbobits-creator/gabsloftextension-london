@@ -1,0 +1,180 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800&family=Karla:wght@400;500;600;700&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Karla, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { margin: 0; font-family: "Saira Condensed", "Arial Narrow", Impact, sans-serif; font-weight: 700; text-transform: uppercase; line-height: 0.99; letter-spacing: 0.005em; }
+    p { margin: 0; text-wrap: pretty; }
+    a { color: #E4712B; text-decoration: none; }
+    a:hover { color: #C55A18; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    button { font-family: inherit; border: 0; cursor: pointer; }
+    .gx-slot { position: relative; overflow: hidden; }
+    .gx-slot::after { content: ""; position: absolute; inset: 8px; pointer-events: none; border: 1px dashed rgba(242,236,225,0.28); }
+    .gx-grain { position: relative; }
+    .gx-grain::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.10; mix-blend-mode: multiply;
+    }
+    .gx-grain > * { position: relative; z-index: 1; }
+  </style>
+</helmet>
+
+<div style="background: #F2ECE1; color: #241C16; font-size: 15px; min-height: 100%;">
+
+  <div class="gx-slot" style="background: linear-gradient(160deg, #241C16, #4A392C); padding: 0;">
+    <svg viewBox="0 0 390 620" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.3;" aria-hidden="true">
+      <g stroke="#E8DFD0" stroke-width="1.3" fill="none"><path d="M50 400 195 288l145 112"/><path d="M85 386v190M305 386v190"/><path d="M20 576h350"/><path d="M145 330h100v70H145z"/><path d="M175 330v70M215 330v70"/><path d="M0 200h390M0 250h390" stroke-dasharray="4 12" opacity="0.5"/></g>
+    </svg>
+    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(28,21,16,0.9) 0%, rgba(28,21,16,0.72) 55%, rgba(28,21,16,0.9) 100%);"></div>
+
+    <div style="position: relative; display: flex; align-items: center; justify-content: space-between; padding: 14px 18px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="width: 38px; height: 38px; border-radius: 999px; border: 1.4px solid rgba(232,223,208,0.42); display: grid; place-items: center; flex: none;"><svg width="20" height="20" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M3 12.5 13 4l10 8.5" stroke="#E4712B" stroke-width="2.2" stroke-linecap="square"/><path d="M6.5 12v9.5h13V12" stroke="#E8DFD0" stroke-width="2"/></svg></div>
+        <span style="font-family: 'Saira Condensed', 'Arial Narrow', sans-serif; font-size: 16px; font-weight: 800; text-transform: uppercase; color: #F2ECE1; letter-spacing: 0.04em; line-height: 1.05;">Gabs Loft<br>Extension</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 9px;">
+        <a href="#quote" style="display: inline-flex; align-items: center; justify-content: center; gap: 7px; background: #E4712B; color: #241C16; padding: 12px 16px; border-radius: 6px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; min-height: 44px;"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.6 2.8a1.2 1.2 0 0 1 1.2-1h1.5l1 2.8-1.4 1a8.6 8.6 0 0 0 3.8 3.8l1-1.4 2.8 1v1.5a1.2 1.2 0 0 1-1 1.2A10 10 0 0 1 2.6 2.8Z" stroke="#241C16" stroke-width="1.3"/></svg>Call</a>
+        <button type="button" aria-label="Menu" style="width: 44px; height: 44px; border-radius: 6px; background: transparent; border: 1px solid rgba(242,236,225,0.28); display: grid; place-items: center;"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 1h18M0 6h18M0 11h12" stroke="#F2ECE1" stroke-width="1.7"/></svg></button>
+      </div>
+    </div>
+
+    <div style="position: relative; padding: 26px 20px 34px; display: flex; flex-direction: column; gap: 18px;">
+      <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(228,113,43,0.16); border: 1px solid rgba(228,113,43,0.42); border-radius: 999px; padding: 8px 15px; width: fit-content;">
+        <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.2 8.8 5l4.2.5-3.1 2.8.8 4.1L7 10.3l-3.7 2.1.8-4.1L1 5.5 5.2 5 7 1.2Z" stroke="#E4712B" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        <span style="font-size: 10.5px; letter-spacing: 0.17em; text-transform: uppercase; font-weight: 700; color: #F0BE99;">Loft conversions · London</span>
+      </div>
+      <h1 style="font-size: 50px; color: #F2ECE1;">Your next bedroom is already on top of your house</h1>
+      <p style="font-size: 15.5px; line-height: 1.6; color: rgba(242,236,225,0.72);">Dormer, mansard, hip-to-gable and L-shaped conversions — designed, approved, built and signed off by one team. Fixed price agreed before we start.</p>
+      <a href="#quote" style="display: flex; align-items: center; justify-content: center; gap: 10px; background: #E4712B; color: #241C16; padding: 17px 24px; border-radius: 6px; font-size: 14.5px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; min-height: 54px;">Book my free survey <svg width="14" height="14" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M2 6.5h9M7 2.5l4 4-4 4" stroke="#241C16" stroke-width="1.8" stroke-linecap="square"/></svg></a>
+      <div style="display: flex; align-items: center; gap: 13px; background: rgba(242,236,225,0.08); border: 1px solid rgba(242,236,225,0.16); border-radius: 8px; padding: 13px 16px;">
+        <div style="display: flex; gap: 2px; flex: none;" aria-label="5 out of 5 stars">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="#E4712B" aria-hidden="true"><path d="m8 1 2.1 4.4 4.9.6-3.6 3.3.9 4.7L8 11.7 3.7 14l.9-4.7L1 6l4.9-.6L8 1Z"/></svg><svg width="14" height="14" viewBox="0 0 16 16" fill="#E4712B" aria-hidden="true"><path d="m8 1 2.1 4.4 4.9.6-3.6 3.3.9 4.7L8 11.7 3.7 14l.9-4.7L1 6l4.9-.6L8 1Z"/></svg><svg width="14" height="14" viewBox="0 0 16 16" fill="#E4712B" aria-hidden="true"><path d="m8 1 2.1 4.4 4.9.6-3.6 3.3.9 4.7L8 11.7 3.7 14l.9-4.7L1 6l4.9-.6L8 1Z"/></svg><svg width="14" height="14" viewBox="0 0 16 16" fill="#E4712B" aria-hidden="true"><path d="m8 1 2.1 4.4 4.9.6-3.6 3.3.9 4.7L8 11.7 3.7 14l.9-4.7L1 6l4.9-.6L8 1Z"/></svg><svg width="14" height="14" viewBox="0 0 16 16" fill="#E4712B" aria-hidden="true"><path d="m8 1 2.1 4.4 4.9.6-3.6 3.3.9 4.7L8 11.7 3.7 14l.9-4.7L1 6l4.9-.6L8 1Z"/></svg>
+        </div>
+        <span style="font-size: 12.5px; line-height: 1.4; color: rgba(242,236,225,0.75);"><strong style="color: #F2ECE1; font-weight: 700;">[RATING] out of 5</strong> from [N] reviews<br><span style="font-size: 11.5px; color: rgba(242,236,225,0.5);">[GOOGLE / CHECKATRADE / FACEBOOK]</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="gx-grain" style="background: #241C16; padding: 26px 20px 30px; display: flex; flex-direction: column; gap: 12px;">
+    <h2 style="font-size: 34px; color: #E4712B;">Five ways up into your roof</h2>
+    <ul style="display: flex; flex-direction: column; gap: 2px;">
+      <li style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 0; border-bottom: 1px solid rgba(242,236,225,0.14);"><span style="font-family: 'Saira Condensed', 'Arial Narrow', sans-serif; font-size: 22px; font-weight: 700; text-transform: uppercase; color: #F2ECE1;">Rear dormer</span><span style="font-size: 13px; font-weight: 700; color: #E4712B; flex: none;">from £[  ]</span></li>
+      <li style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 0; border-bottom: 1px solid rgba(242,236,225,0.14);"><span style="font-family: 'Saira Condensed', 'Arial Narrow', sans-serif; font-size: 22px; font-weight: 700; text-transform: uppercase; color: #F2ECE1;">L-shaped dormer</span><span style="font-size: 13px; font-weight: 700; color: #E4712B; flex: none;">from £[  ]</span></li>
+      <li style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 0; border-bottom: 1px solid rgba(242,236,225,0.14);"><span style="font-family: 'Saira Condensed', 'Arial Narrow', sans-serif; font-size: 22px; font-weight: 700; text-transform: uppercase; color: #F2ECE1;">Hip-to-gable</span><span style="font-size: 13px; font-weight: 700; color: #E4712B; flex: none;">from £[  ]</span></li>
+      <li style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 0; border-bottom: 1px solid rgba(242,236,225,0.14);"><span style="font-family: 'Saira Condensed', 'Arial Narrow', sans-serif; font-size: 22px; font-weight: 700; text-transform: uppercase; color: #F2ECE1;">Mansard</span><span style="font-size: 13px; font-weight: 700; color: #E4712B; flex: none;">from £[  ]</span></li>
+      <li style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 0;"><span style="font-family: 'Saira Condensed', 'Arial Narrow', sans-serif; font-size: 22px; font-weight: 700; text-transform: uppercase; color: #F2ECE1;">Velux / rooflight</span><span style="font-size: 13px; font-weight: 700; color: #E4712B; flex: none;">from £[  ]</span></li>
+    </ul>
+    <p style="font-size: 13px; line-height: 1.55; color: rgba(242,236,225,0.55);">Which one your house takes depends on the roof shape and ridge height — not on which we would rather sell you. If the answer is none of them, we say so on the first visit.</p>
+  </div>
+
+  <div class="gx-slot" style="height: 200px; background: linear-gradient(140deg, #5A4433, #33281F); display: flex; align-items: flex-end; padding: 16px;">
+    <svg viewBox="0 0 390 200" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.32;" aria-hidden="true"><g stroke="#E8DFD0" stroke-width="1.3" fill="none"><path d="M40 145 195 62l155 83"/><path d="M75 138v50M315 138v50"/><path d="M20 188h350"/><path d="M145 92h100v53H145z"/></g></svg>
+    <span style="position: relative; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(242,236,225,0.55);">[FOTO-SLOT · 390×200] Finished terrace with new dormer</span>
+  </div>
+
+  <div class="gx-grain" style="background: #E8DFD0; padding: 30px 20px 32px; display: flex; flex-direction: column; gap: 14px;">
+    <h2 style="font-size: 34px; color: #241C16;">Moving costs a fortune before you own one extra room</h2>
+    <div style="background: rgba(242,236,225,0.75); border: 1px solid rgba(36,28,22,0.14); border-radius: 10px; padding: 20px 18px;">
+      <div style="font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: rgba(36,28,22,0.45); margin-bottom: 12px;">Buy the bigger house</div>
+      <ul>
+        <li style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(36,28,22,0.1); font-size: 14.5px;"><span style="color: rgba(36,28,22,0.7);">Stamp duty</span><span style="font-weight: 700;">£[  ]</span></li>
+        <li style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(36,28,22,0.1); font-size: 14.5px;"><span style="color: rgba(36,28,22,0.7);">Agent fee</span><span style="font-weight: 700;">£[  ]</span></li>
+        <li style="display: flex; justify-content: space-between; padding: 10px 0; font-size: 14.5px;"><span style="color: rgba(36,28,22,0.7);">Legal, survey, removals</span><span style="font-weight: 700;">£[  ]</span></li>
+      </ul>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 13px; padding-top: 12px; border-top: 2px solid rgba(36,28,22,0.8);"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;">Gone before you unpack</span><span style="font-family: 'Saira Condensed', 'Arial Narrow', sans-serif; font-size: 32px; font-weight: 800; line-height: 1;">£[  ]</span></div>
+    </div>
+    <div style="background: #241C16; border: 1px solid rgba(228,113,43,0.4); border-radius: 10px; padding: 20px 18px;">
+      <div style="font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: #E4712B; margin-bottom: 12px;">Build into your own roof</div>
+      <ul>
+        <li style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(242,236,225,0.13); font-size: 14.5px;"><span style="color: rgba(242,236,225,0.72);">Fixed price</span><span style="font-weight: 700; color: #F2ECE1;">£[  ]</span></li>
+        <li style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(242,236,225,0.13); font-size: 14.5px;"><span style="color: rgba(242,236,225,0.72);">Stamp duty + agent fees</span><span style="font-weight: 700; color: #F2ECE1;">£0</span></li>
+        <li style="display: flex; justify-content: space-between; padding: 10px 0; font-size: 14.5px;"><span style="color: rgba(242,236,225,0.72);">Bedrooms gained</span><span style="font-weight: 700; color: #F2ECE1;">[1–2] + shower</span></li>
+      </ul>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 13px; padding-top: 12px; border-top: 2px solid #E4712B;"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #F2ECE1;">Typically added back</span><span style="font-family: 'Saira Condensed', 'Arial Narrow', sans-serif; font-size: 32px; font-weight: 800; color: #E4712B; line-height: 1;">[  ]%</span></div>
+    </div>
+  </div>
+
+  <div class="gx-grain" style="background: #241C16; padding: 30px 20px 32px; display: flex; flex-direction: column; gap: 15px;">
+    <h2 style="font-size: 34px; color: #F2ECE1;">The same roof. Drag it across.</h2>
+    <div style="position: relative; height: 250px; border-radius: 10px; overflow: hidden; background: #33281F;">
+      <div class="gx-slot" style="position: absolute; inset: 0; background: linear-gradient(150deg, #4C4038, #2C231C);">
+        <svg viewBox="0 0 350 250" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.4;" aria-hidden="true"><g stroke="#C9BCA8" stroke-width="1.4" fill="none"><path d="M40 158 175 58l135 100"/><path d="M70 150v72M280 150v72"/><path d="M20 222h310"/><path d="M120 182h50v40h-50z" opacity="0.5"/></g></svg>
+        <span style="position: absolute; left: 13px; top: 12px; background: rgba(20,15,11,0.82); color: #C9BCA8; padding: 7px 12px; border-radius: 5px; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700;">Before</span>
+      </div>
+      <div class="gx-slot" style="position: absolute; inset: 0; clip-path: inset(0 48% 0 0); background: linear-gradient(150deg, #F0C79E, #E4A570);">
+        <svg viewBox="0 0 350 250" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.5;" aria-hidden="true"><g stroke="#241C16" stroke-width="1.5" fill="none"><path d="M40 158 175 58l135 100"/><path d="M70 150v72M280 150v72"/><path d="M20 222h310"/><path d="M110 92h130v64H110z"/><path d="M140 108h40v38h-40zM195 108h30v38h-30z"/></g></svg>
+      </div>
+      <div style="position: absolute; top: 0; bottom: 0; left: 52%; width: 3px; background: #E4712B;"></div>
+      <div style="position: absolute; top: 50%; left: 52%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 999px; background: #E4712B; display: grid; place-items: center; box-shadow: 0 5px 16px rgba(20,15,11,0.42);"><svg width="21" height="14" viewBox="0 0 24 16" fill="none" aria-hidden="true"><path d="M8.5 3 4 8l4.5 5M15.5 3 20 8l-4.5 5" stroke="#241C16" stroke-width="2" stroke-linecap="square"/></svg></div>
+    </div>
+    <p style="font-size: 12.5px; color: rgba(242,236,225,0.5);">[FOTO-SLOT · 350×250 each] Shoot before and after from the same spot — the match is what does the selling.</p>
+  </div>
+
+  <div class="gx-grain" style="background: #F2ECE1; padding: 30px 20px 32px; display: flex; flex-direction: column; gap: 16px;">
+    <h2 style="font-size: 34px; color: #241C16;">Four promises, in writing, before you pay anything</h2>
+    <div style="display: flex; gap: 13px; align-items: flex-start;"><svg width="26" height="26" viewBox="0 0 30 30" fill="none" style="flex: none;" aria-hidden="true"><rect x="4.5" y="3.5" width="21" height="23" rx="2.5" stroke="#241C16" stroke-width="1.5"/><path d="M9.5 10.5h11M9.5 15h11M9.5 19.5h7" stroke="#E4712B" stroke-width="1.6" stroke-linecap="square"/></svg><div><h3 style="font-size: 19px; margin-bottom: 5px;">The price does not move</h3><p style="font-size: 14px; line-height: 1.58; color: rgba(36,28,22,0.62);">The quote is the invoice. Variations only ever come from you.</p></div></div>
+    <div style="display: flex; gap: 13px; align-items: flex-start;"><svg width="26" height="26" viewBox="0 0 30 30" fill="none" style="flex: none;" aria-hidden="true"><circle cx="15" cy="15" r="11.5" stroke="#241C16" stroke-width="1.5"/><path d="M15 8v7.6l4.8 3" stroke="#E4712B" stroke-width="1.8" stroke-linecap="square"/></svg><div><h3 style="font-size: 19px; margin-bottom: 5px;">A date we keep</h3><p style="font-size: 14px; line-height: 1.58; color: rgba(36,28,22,0.62);">Overrun without good reason and we credit you £[  ] a week.</p></div></div>
+    <div style="display: flex; gap: 13px; align-items: flex-start;"><svg width="26" height="26" viewBox="0 0 30 30" fill="none" style="flex: none;" aria-hidden="true"><path d="M15 3 25 7v8.4c0 5.8-4.2 10-10 12-5.8-2-10-6.2-10-12V7l10-4Z" stroke="#241C16" stroke-width="1.5" stroke-linejoin="round"/><path d="m10.6 15 3 3 6-6.4" stroke="#E4712B" stroke-width="1.8" stroke-linecap="square"/></svg><div><h3 style="font-size: 19px; margin-bottom: 5px;">[10] years, underwritten</h3><p style="font-size: 14px; line-height: 1.58; color: rgba(36,28,22,0.62);">Insurance-backed, so it stands even if we do not. Transferable if you sell.</p></div></div>
+    <div style="display: flex; gap: 13px; align-items: flex-start;"><svg width="26" height="26" viewBox="0 0 30 30" fill="none" style="flex: none;" aria-hidden="true"><path d="M4 26h22" stroke="#241C16" stroke-width="1.5"/><path d="M8 26V12l7-6 7 6v14" stroke="#241C16" stroke-width="1.5" stroke-linejoin="round"/><path d="M12.5 26v-7h5v7" stroke="#E4712B" stroke-width="1.7"/></svg><div><h3 style="font-size: 19px; margin-bottom: 5px;">You stay in the house</h3><p style="font-size: 14px; line-height: 1.58; color: rgba(36,28,22,0.62);">Worked from the scaffold outside. Only [3–5] disruptive days, agreed in advance.</p></div></div>
+  </div>
+
+  <div class="gx-grain" style="background: #F2ECE1; padding: 0 20px 32px; display: flex; flex-direction: column; gap: 13px;">
+    <div style="background: rgba(255,255,255,0.6); border: 1px solid rgba(36,28,22,0.12); border-radius: 10px; padding: 22px 20px; display: flex; flex-direction: column; gap: 13px;">
+      <div style="display: flex; gap: 2px;" aria-label="5 out of 5"><svg width="15" height="15" viewBox="0 0 16 16" fill="#E4712B" aria-hidden="true"><path d="m8 1 2.1 4.4 4.9.6-3.6 3.3.9 4.7L8 11.7 3.7 14l.9-4.7L1 6l4.9-.6L8 1Z"/></svg><svg width="15" height="15" viewBox="0 0 16 16" fill="#E4712B" aria-hidden="true"><path d="m8 1 2.1 4.4 4.9.6-3.6 3.3.9 4.7L8 11.7 3.7 14l.9-4.7L1 6l4.9-.6L8 1Z"/></svg><svg width="15" height="15" viewBox="0 0 16 16" fill="#E4712B" aria-hidden="true"><path d="m8 1 2.1 4.4 4.9.6-3.6 3.3.9 4.7L8 11.7 3.7 14l.9-4.7L1 6l4.9-.6L8 1Z"/></svg><svg width="15" height="15" viewBox="0 0 16 16" fill="#E4712B" aria-hidden="true"><path d="m8 1 2.1 4.4 4.9.6-3.6 3.3.9 4.7L8 11.7 3.7 14l.9-4.7L1 6l4.9-.6L8 1Z"/></svg><svg width="15" height="15" viewBox="0 0 16 16" fill="#E4712B" aria-hidden="true"><path d="m8 1 2.1 4.4 4.9.6-3.6 3.3.9 4.7L8 11.7 3.7 14l.9-4.7L1 6l4.9-.6L8 1Z"/></svg></div>
+      <p style="font-size: 15.5px; line-height: 1.6; color: rgba(36,28,22,0.8);">“They gave us a price on the Tuesday and it never moved. Eight weeks later we had two bedrooms and a shower room, and the skip was gone the same afternoon.”</p>
+      <div style="display: flex; align-items: center; gap: 11px;"><div class="gx-slot" style="width: 38px; height: 38px; border-radius: 999px; background: #DDD2BF; flex: none;"></div><div><div style="font-size: 13px; font-weight: 700;">[NAME]</div><div style="font-size: 12.5px; color: rgba(36,28,22,0.55);">Rear dormer · [AREA]</div></div></div>
+    </div>
+    <span style="font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: #A8500F; background: rgba(228,113,43,0.18); padding: 6px 11px; border-radius: 5px; width: fit-content;">Draft copy · replace with a real review</span>
+  </div>
+
+  <div class="gx-grain" style="background: #F2ECE1; padding: 0 20px 32px; display: flex; flex-direction: column; gap: 10px;">
+    <h2 style="font-size: 34px; color: #241C16; margin-bottom: 6px;">Straight answers</h2>
+    <div style="background: rgba(255,255,255,0.55); border: 1px solid rgba(36,28,22,0.12); border-radius: 8px; padding: 18px 18px 20px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 11px;"><span style="font-family: 'Saira Condensed', 'Arial Narrow', sans-serif; font-size: 20px; font-weight: 700; text-transform: uppercase; color: #241C16;">Do we have to move out?</span><svg width="16" height="16" viewBox="0 0 18 18" fill="none" style="flex: none; transform: rotate(45deg);" aria-hidden="true"><path d="M9 2.4v13.2M2.4 9h13.2" stroke="#C55A18" stroke-width="2" stroke-linecap="square"/></svg></div>
+      <p style="font-size: 14.5px; line-height: 1.65; color: rgba(36,28,22,0.68);">No. The roof is opened and closed from the scaffold outside, so the house stays weathertight. The one disruptive stretch is breaking through for the stairs — [3–5] days, fixed with you weeks ahead.</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.55); border: 1px solid rgba(36,28,22,0.12); border-radius: 8px; padding: 18px; display: flex; justify-content: space-between; align-items: center; gap: 14px;"><span style="font-family: 'Saira Condensed', 'Arial Narrow', sans-serif; font-size: 20px; font-weight: 700; text-transform: uppercase; color: #241C16;">Will I need planning permission?</span><svg width="16" height="16" viewBox="0 0 18 18" fill="none" style="flex: none;" aria-hidden="true"><path d="M9 2.4v13.2M2.4 9h13.2" stroke="#C55A18" stroke-width="2" stroke-linecap="square"/></svg></div>
+    <div style="background: rgba(255,255,255,0.55); border: 1px solid rgba(36,28,22,0.12); border-radius: 8px; padding: 18px; display: flex; justify-content: space-between; align-items: center; gap: 14px;"><span style="font-family: 'Saira Condensed', 'Arial Narrow', sans-serif; font-size: 20px; font-weight: 700; text-transform: uppercase; color: #241C16;">What will it actually cost?</span><svg width="16" height="16" viewBox="0 0 18 18" fill="none" style="flex: none;" aria-hidden="true"><path d="M9 2.4v13.2M2.4 9h13.2" stroke="#C55A18" stroke-width="2" stroke-linecap="square"/></svg></div>
+    <div style="background: rgba(255,255,255,0.55); border: 1px solid rgba(36,28,22,0.12); border-radius: 8px; padding: 18px; display: flex; justify-content: space-between; align-items: center; gap: 14px;"><span style="font-family: 'Saira Condensed', 'Arial Narrow', sans-serif; font-size: 20px; font-weight: 700; text-transform: uppercase; color: #241C16;">What about my neighbours?</span><svg width="16" height="16" viewBox="0 0 18 18" fill="none" style="flex: none;" aria-hidden="true"><path d="M9 2.4v13.2M2.4 9h13.2" stroke="#C55A18" stroke-width="2" stroke-linecap="square"/></svg></div>
+  </div>
+
+  <div id="quote" class="gx-slot" style="background: #E4712B; padding: 32px 20px 34px;">
+    <svg viewBox="0 0 390 420" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.16;" aria-hidden="true"><g stroke="#241C16" stroke-width="1.5" fill="none"><path d="M-20 300 130 190l130 110 130-110"/><path d="M0 370h390M0 340h390" stroke-dasharray="7 12"/><circle cx="320" cy="90" r="62"/><path d="M258 90h124M320 28v124"/></g></svg>
+    <div style="position: relative; display: flex; flex-direction: column; gap: 16px;">
+      <div style="display: inline-flex; align-items: center; gap: 10px; background: rgba(36,28,22,0.14); border: 1px solid rgba(36,28,22,0.28); border-radius: 999px; padding: 10px 16px; width: fit-content;">
+        <span style="width: 7px; height: 7px; border-radius: 999px; background: #241C16; flex: none;"></span>
+        <span style="font-size: 12.5px; color: rgba(36,28,22,0.85);"><strong style="font-weight: 700; color: #241C16;">[N] survey slots left for [MONTH]</strong></span>
+      </div>
+      <h2 style="font-size: 44px; color: #241C16;">Find out what your loft can hold. Then decide.</h2>
+      <p style="font-size: 15px; line-height: 1.58; color: rgba(36,28,22,0.72);">Give us your postcode and we will tell you which conversion your roof takes and roughly what it costs — before anyone visits.</p>
+      <input type="text" placeholder="Your postcode" aria-label="Your postcode" style="background: rgba(242,236,225,0.9); border: 1.5px solid rgba(36,28,22,0.28); border-radius: 6px; padding: 16px 20px; font-family: Karla, Arial, sans-serif; font-size: 15px; color: #241C16; min-height: 54px;">
+      <input type="tel" placeholder="Phone number" aria-label="Phone number" style="background: rgba(242,236,225,0.9); border: 1.5px solid rgba(36,28,22,0.28); border-radius: 6px; padding: 16px 20px; font-family: Karla, Arial, sans-serif; font-size: 15px; color: #241C16; min-height: 54px;">
+      <button type="button" style="background: #241C16; color: #F2ECE1; padding: 17px 28px; border-radius: 6px; font-size: 14.5px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; min-height: 54px;">Check my roof</button>
+      <p style="font-size: 12.5px; color: rgba(36,28,22,0.62);">Two fields, no email needed. We ring once. If the answer is no, we say so and leave you alone.</p>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 10px; padding: 12px 16px; background: #241C16;">
+    <a href="#quote" style="flex: 1; display: flex; align-items: center; justify-content: center; background: #E4712B; color: #241C16; padding: 15px; border-radius: 6px; font-size: 13.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; min-height: 54px;">Book free survey</a>
+    <a href="#quote" style="flex: none; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1.5px solid rgba(242,236,225,0.35); color: #F2ECE1; padding: 15px 20px; border-radius: 6px; font-size: 13.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; min-height: 54px;"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.6 2.8a1.2 1.2 0 0 1 1.2-1h1.5l1 2.8-1.4 1a8.6 8.6 0 0 0 3.8 3.8l1-1.4 2.8 1v1.5a1.2 1.2 0 0 1-1 1.2A10 10 0 0 1 2.6 2.8Z" stroke="#F2ECE1" stroke-width="1.3"/></svg>Call</a>
+  </div>
+  <p style="font-size: 11.5px; color: rgba(242,236,225,0.45); text-align: center; padding: 0 20px 22px; background: #241C16;">The bar above sticks to the bottom of the screen on scroll — the call button stays under the thumb the whole way down the page.</p>
+
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{"$preview":{"width":390,"height":4900}}'>
+class Component extends DCLogic {}
+</script>
+</body>
+</html>
