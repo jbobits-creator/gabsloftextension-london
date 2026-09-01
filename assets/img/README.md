@@ -7,7 +7,7 @@ Drop the site's photos and the intro video here.
 | `student.jpg` | Quick Stats | 3:4 portrait |
 | `writing.jpg` | Book Your Free Trial | 3:2 landscape |
 | `desk.jpg` | Package Options backdrop | wide, low contrast |
-| `lucia.jpg` | Single lesson | 3:4 portrait |
+| `matilda.jpg` | Single lesson | 3:4 portrait |
 
 Each `<figure class="media">` in `index.html` carries a comment with the exact
 tag to paste in.

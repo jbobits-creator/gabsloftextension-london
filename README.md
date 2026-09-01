@@ -1,4 +1,4 @@
-# Lucía Serrano — English tutor
+# Matilda Bouciguez — English tutor
 
 A one-page site for a Valencia-based English tutor, built to match the motion
 and layout language of the reference template: warm cream ground, coral accent,
@@ -65,7 +65,7 @@ inside each `<figure class="media">`:
 
 ```html
 <!-- photo -->
-<img src="assets/img/hero.jpg" alt="Lucía teaching an online lesson"
+<img src="assets/img/hero.jpg" alt="Matilda teaching an online lesson"
      width="1200" height="900">
 
 <!-- video -->

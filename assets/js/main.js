@@ -1,5 +1,5 @@
 /* =============================================================================
-   Lucía Serrano — English tutor
+   Matilda Bouciguez — English tutor
    Scroll reveals, sticky header, mobile nav, process rows, FAQ accordion,
    FAQ search, googly-eyed flower, contact form.
    ========================================================================== */
@@ -145,7 +145,7 @@
   }
 
   /* --- Contact form ------------------------------------------------------ */
-  // No backend yet: validate, then tell the visitor how to reach Lucía.
+  // No backend yet: validate, then tell the visitor how to reach Matilda.
   var form = document.getElementById("contact-form");
   var status = document.getElementById("form-status");
 
@@ -160,7 +160,7 @@
     }
 
     status.textContent =
-      "Thanks — this form isn't connected to a mailbox yet. Hook it up to a form service, or email Lucía directly for now.";
+      "Thanks — this form isn't connected to a mailbox yet. Hook it up to a form service, or email Matilda directly for now.";
   });
 
   /* --- Footer year ------------------------------------------------------- */
