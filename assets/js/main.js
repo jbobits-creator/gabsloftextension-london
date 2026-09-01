@@ -1,5 +1,5 @@
 /* =============================================================================
-   Matilda Bouciguez — English tutor
+   Matilda Bouciguez — Spanish tutor
    Scroll reveals, sticky header, mobile nav, process rows, FAQ accordion,
    FAQ search, googly-eyed flower, contact form.
    ========================================================================== */

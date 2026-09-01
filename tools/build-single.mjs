@@ -12,7 +12,7 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
-const out = resolve(root, process.argv[2] ?? "dist/matilda-bouciguez-english-tutor.html");
+const out = resolve(root, process.argv[2] ?? "dist/matilda-bouciguez-spanish-tutor.html");
 
 const [html, css, js] = await Promise.all([
   readFile(resolve(root, "index.html"), "utf8"),

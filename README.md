@@ -1,9 +1,10 @@
-# Matilda Bouciguez — English tutor
+# Matilda Bouciguez — Spanish tutor
 
-A one-page site for a Valencia-based English tutor, built to match the motion
-and layout language of the reference template: warm cream ground, coral accent,
-deep navy contrast bands, oversized asymmetric corner radii, and content that
-clips into place as you scroll.
+A one-page site for a Valencia-based Spanish tutor teaching English speakers.
+The page is written in English, since that is the language its visitors read.
+It follows the motion and layout language of the reference template: warm cream
+ground, coral accent, deep navy contrast bands, oversized asymmetric corner
+radii, and content that clips into place as you scroll.
 
 ```
 index.html              the page
@@ -63,7 +64,7 @@ Search the markup for `class="ph` to find them all.
 
 - Years teaching, lessons taught, students, average rating (`Quick Stats`)
 - All three package prices and the hourly rate
-- Lesson length and video platform
+- Lesson length, video platform, and which exam you prepare people for
 - Weekend availability and time zones
 - Email, phone, and the three social links in the footer
 
@@ -76,7 +77,7 @@ inside each `<figure class="media">`:
 
 ```html
 <!-- photo -->
-<img src="assets/img/hero.jpg" alt="Matilda teaching an online lesson"
+<img src="assets/img/hero.jpg" alt="Matilda teaching an online Spanish lesson"
      width="1200" height="900">
 
 <!-- video -->
