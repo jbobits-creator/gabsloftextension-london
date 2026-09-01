@@ -45,6 +45,13 @@
   --shell:  1400px;
   --gutter: clamp(20px, 5vw, 72px);
 
+  /* The sticky header's real height, remeasured by JS; this value only has to
+     hold until the script runs. Anchor targets subtract it so a jump link
+     never parks its heading behind the header. */
+  --header-h:  100px;
+  /* The contact card sits above its own section, so the anchor clears both. */
+  --card-lift: clamp(40px, 6vw, 110px);
+
   --ease:   cubic-bezier(.16, 1, .3, 1);
   --dur:    .9s;
 }
@@ -162,6 +169,12 @@ h3 { font-size: clamp(1.35rem, 1.7vw, 1.75rem); }
 }
 
 section { position: relative; }
+
+/* Every in-page target scrolls clear of the sticky header. */
+:where(#top, #about, #process, #pricing, #faq) {
+  scroll-margin-top: calc(var(--header-h) + 18px);
+}
+#contact { scroll-margin-top: calc(var(--header-h) + var(--card-lift) + 16px); }
 
 .band          { padding-block: clamp(72px, 9vw, 148px); }
 .band--cream   { background: var(--cream); }
@@ -755,13 +768,17 @@ section { position: relative; }
 .goals__panel .btn { margin-top: 30px; }
 
 /* --- Contact ------------------------------------------------------------ */
-.contact { background: var(--navy); padding-top: 0; }
+.contact {
+  background: var(--navy);
+  padding-top: 0;
+  padding-bottom: clamp(48px, 5vw, 92px);
+}
 .contact__card {
   border-radius: var(--r-lg) var(--r-lg) 0 0;
   background: var(--cream);
-  padding: clamp(38px, 5vw, 86px) clamp(26px, 4vw, 72px);
-  transform: translateY(calc(-1 * clamp(40px, 6vw, 110px)));
-  margin-bottom: calc(-1 * clamp(40px, 6vw, 110px));
+  padding: clamp(30px, 3.4vw, 56px) clamp(26px, 4vw, 72px);
+  transform: translateY(calc(-1 * var(--card-lift)));
+  margin-bottom: calc(-1 * var(--card-lift));
 }
 .contact__grid {
   display: grid;
@@ -770,16 +787,19 @@ section { position: relative; }
 }
 .contact h2 { max-width: 6ch; }
 
-.form { display: grid; gap: 20px; }
+.form { display: grid; gap: 18px; min-width: 0; }
 .form__row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: 18px;
+  min-width: 0;
 }
-.field { display: grid; gap: 7px; }
+.field { display: grid; gap: 7px; min-width: 0; }
 .field > span { font-size: .93rem; color: var(--coral); }
 .field input,
 .field textarea {
+  width: 100%;
+  min-width: 0;
   padding: 12px 14px;
   border: 0;
   border-bottom: 1px solid var(--coral);
@@ -788,7 +808,7 @@ section { position: relative; }
   color: var(--ink);
   transition: background-color .3s var(--ease), box-shadow .3s var(--ease);
 }
-.field textarea { min-height: 118px; resize: vertical; }
+.field textarea { min-height: 96px; resize: vertical; }
 .field input:focus,
 .field textarea:focus {
   outline: none;
@@ -912,6 +932,15 @@ section { position: relative; }
 }
 
 /* --- Responsive --------------------------------------------------------- */
+/* Short viewports: give the form back the height the decoration was using. */
+@media (max-height: 780px) and (min-width: 861px) {
+  .contact__card { padding-block: clamp(24px, 2.4vw, 38px); }
+  .contact h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); }
+  .field textarea { min-height: 78px; }
+  .form { gap: 14px; }
+  .form__row { gap: 14px; }
+}
+
 @media (max-width: 1080px) {
   .step__row { grid-template-columns: minmax(64px, .5fr) minmax(0, 1fr); }
   .step__body { grid-column: 2; }
@@ -954,6 +983,21 @@ section { position: relative; }
   .faq__item { grid-template-columns: 62px minmax(0, 1fr); }
   .form__row { grid-template-columns: 1fr; }
   .footer__grid { grid-template-columns: 1fr; }
+}
+
+/* Small phones: the form is what people came for, so the decoration around it
+   gives up its height first. */
+@media (max-width: 860px) and (max-height: 760px) {
+  .contact__card { padding-block: 22px; }
+  .contact h2 { font-size: clamp(1.8rem, 7vw, 2.3rem); }
+  .contact__grid { gap: 18px; }
+  .field textarea { min-height: 72px; }
+  .form { gap: 11px; }
+  .form__status:empty { min-height: 0; }
+  /* The two name fields are short enough to share a row, which buys back a
+     whole field's height on a small phone. */
+  .form__row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .form__note { display: none; }
 }
 
 @media (max-width: 520px) {
@@ -1593,6 +1637,15 @@ section { position: relative; }
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  // Publish the header's measured height so scroll-margin-top can subtract it:
+  // a jump link would otherwise park its target underneath the sticky bar.
+  var syncHeaderHeight = function () {
+    document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+  };
+  syncHeaderHeight();
+  window.addEventListener("resize", syncHeaderHeight, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncHeaderHeight);
 
   /* --- Mobile navigation ------------------------------------------------- */
   var toggle = document.querySelector(".nav__toggle");

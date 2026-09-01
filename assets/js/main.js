@@ -35,6 +35,15 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  // Publish the header's measured height so scroll-margin-top can subtract it:
+  // a jump link would otherwise park its target underneath the sticky bar.
+  var syncHeaderHeight = function () {
+    document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+  };
+  syncHeaderHeight();
+  window.addEventListener("resize", syncHeaderHeight, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncHeaderHeight);
+
   /* --- Mobile navigation ------------------------------------------------- */
   var toggle = document.querySelector(".nav__toggle");
   var links = document.getElementById("nav-links");

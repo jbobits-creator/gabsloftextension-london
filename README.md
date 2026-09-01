@@ -42,6 +42,17 @@ Two things worth knowing if you edit the motion:
 - `prefers-reduced-motion: reduce` drops every transition and reveals
   everything immediately.
 
+## Jump links and the sticky header
+
+The header stays on screen, so an in-page link would otherwise park its target
+underneath it. `main.js` measures the header and publishes the height as
+`--header-h`; anchor targets subtract it through `scroll-margin-top`.
+
+`#contact` needs more than that: its card is lifted above its own section with
+a transform (`--card-lift`), so the anchor clears the header *and* the lift,
+which is what puts the whole form in view. If you change the header's height or
+the card's lift, both live in one place at the top of `styles.css`.
+
 ## Replacing the placeholders
 
 Anything shown with a dotted underline or in `[square brackets]` is a
