@@ -63,3 +63,15 @@ real reviews word for word, or remove the section.
 
 Run `/design` in Claude Code to re-extract the canvas helper, then re-seed from these
 sources and republish to the same artifact URL.
+
+## Skills in this repo
+
+`.claude/skills/gauntlet-loop/` — the **gauntlet loop** skill, vendored from
+[robonuggets/gauntlet-loop](https://github.com/robonuggets/gauntlet-loop) (CC BY 4.0).
+
+Run `/gauntlet-loop <goal>` in Claude Code. It offers two or three concrete quality bars —
+named, fetchable, comparable — you pick one, and it hands back a single ~150-word prompt to
+paste into a fresh session. That prompt splits the work into judgeable pieces and runs a
+builder plus a separate harsh critic on each, comparing blind against the bar until the work
+wins. Useful here for pushing an artboard against a specific real site rather than against
+a rubric. See `.claude/skills/gauntlet-loop/ATTRIBUTION.md` for credit and licence.
