@@ -18,6 +18,22 @@ cd cafe
 Seitenverhältnisse: `1:1 4:5 5:4 3:4 4:3 9:16 16:9 21:9`.
 Modell überschreiben: `MODEL=gemini-3-pro-image-preview ./generate.sh`.
 
+## Der API-Key
+
+Für den Aufruf im Terminal reicht `export GEMINI_API_KEY=...` in der Shell.
+
+Damit **Claude Code** das Skript selbst ausführen kann, liegt der Key in
+`.claude/settings.local.json` im Projekt-Root:
+
+```json
+{ "env": { "GEMINI_API_KEY": "PASTE_YOUR_KEY_HERE" } }
+```
+
+Diese Datei ist per `.gitignore` ausgeschlossen und wird nie committet — sie ist der
+vorgesehene Ort für persönliche Werte, im Gegensatz zum eingecheckten
+`.claude/settings.json`. Den Platzhalter durch den echten Key ersetzen; er gehört
+in keine Datei, die im Repo landet.
+
 Ohne Skript geht es auch direkt im [Gemini-Web-UI](https://gemini.google.com) oder in
 [Google AI Studio](https://aistudio.google.com) — dort `prompt.txt` einfügen und in den
 Bildeinstellungen 2K plus Seitenverhältnis wählen.

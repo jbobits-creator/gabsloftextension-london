@@ -3,3 +3,6 @@ gabs-loft-extension-website.html
 
 # Generated images from cafe/generate.sh
 cafe/*.png
+
+# Local settings — holds GEMINI_API_KEY, never commit
+.claude/settings.local.json
