@@ -1,0 +1,46 @@
+{
+  "artboards": [
+    { "file": "Main.dc.html", "title": "Landing page — desktop 1440", "x": 0, "y": 0, "w": 1440, "h": 6650, "is_interactive": true },
+    { "file": "Mobile.dc.html", "title": "Landing page — mobile 390", "x": 1560, "y": 0, "w": 390, "h": 5900, "is_interactive": true },
+    { "file": "Menu.dc.html", "title": "Menu page — desktop 1440", "x": 2070, "y": 0, "w": 1440, "h": 1980, "is_interactive": true },
+    { "file": "Palette.dc.html", "title": "Colour direction & type", "x": 2070, "y": 2220, "w": 1240, "h": 1020 }
+  ],
+  "annotations": [
+    {
+      "id": "concept",
+      "x": -340,
+      "y": 0,
+      "w": 270,
+      "text": "THE IDEA\n\nThe café is a black-and-white comic you can sit in, so the website is a comic page: 3px ink borders, hard offset shadows, halftone shading, speech bubbles, sound effects.\n\nColour is spot colour only — matcha green and soufflé peach, same lightness and chroma, hue apart. Nothing else is coloured."
+    },
+    {
+      "id": "interactions",
+      "x": -340,
+      "y": 560,
+      "w": 270,
+      "text": "WHAT MOVES\n\n· Scroll — every block fades and lifts in; the hero line art draws itself stroke by stroke.\n· Click a room panel — it opens as a comic lightbox with a sound-effect word.\n· \"Splash colour\" in the nav floods the flat panels with the accents and empties them again.\n· Ticker strip, jiggling pancake, blinking open-dot run continuously.\n· All of it stops under prefers-reduced-motion."
+    },
+    {
+      "id": "verify",
+      "x": -340,
+      "y": 1240,
+      "w": 270,
+      "text": "CONFIRM BEFORE LAUNCH\n\nAddress and walk-ins-only are well corroborated. These are NOT:\n\n· Opening hours — two public listings disagree on the weekend opening (09:00 vs 10:00). The site currently shows Fri–Sun 10:00–22:00.\n· All prices — read off a public listing dated Feb 2026, not from the café.\n· Phone, email, Maps link, allergens — bracketed everywhere.\n· The three reviews are draft copy and are labelled as such on the page. Replace word for word or delete the section."
+    },
+    {
+      "id": "photos",
+      "x": -340,
+      "y": 2080,
+      "w": 270,
+      "text": "PHOTOS\n\nInstagram was unreachable from the build environment, so not one real photo was pulled. Every illustration is an original line drawing sized to the slot it sits in — corner ticks mark the ones meant to become photographs.\n\nDrop the real shots in at the same aspect ratio and the layout holds. The drawings are worth keeping in the gallery either way: they are the only café site in Budapest that can honestly use them."
+    },
+    {
+      "id": "language",
+      "x": -340,
+      "y": 2760,
+      "w": 270,
+      "text": "LANGUAGE\n\nWritten in English — that is what the café's own bio and its tourist audience use. A Hungarian version is a copy pass, not a layout change; the type sizes already carry longer Hungarian words."
+    }
+  ],
+  "launch": { "view": "canvas" }
+}

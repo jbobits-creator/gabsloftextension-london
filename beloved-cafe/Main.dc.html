@@ -1,0 +1,880 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&family=Instrument+Sans:wght@400..600&family=Caveat:wght@600;700&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Instrument Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; color: #1A1510; }
+    h1, h2, h3, h4 { margin: 0; font-family: "Bricolage Grotesque", "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 800; letter-spacing: -0.03em; line-height: 0.98; text-wrap: balance; }
+    p { margin: 0; text-wrap: pretty; }
+    a { color: #1A1510; text-decoration: none; }
+    a:hover { color: #448247; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    button { font-family: inherit; border: 0; cursor: pointer; color: inherit; }
+
+    /* ---- comic chrome ---- */
+    .ink { border: 3px solid #1A1510; box-shadow: 7px 7px 0 #1A1510; }
+    .ink-s { border: 2.5px solid #1A1510; box-shadow: 4px 4px 0 #1A1510; }
+    .ht { background-image: radial-gradient(#1A1510 1.15px, transparent 1.2px); background-size: 7px 7px; opacity: 0.13; }
+    .ht-a { background-image: radial-gradient(#1A1510 1.4px, transparent 1.5px); background-size: 9px 9px; opacity: 0.18; }
+    .hand { font-family: Caveat, "Segoe Print", "Bradley Hand", cursive; font-weight: 700; }
+    .lbl { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; }
+
+    /* photo slot marks — a drawing stands in until the real photo lands */
+    .slot { position: relative; }
+    .slot::after {
+      content: ""; position: absolute; inset: 9px; pointer-events: none; opacity: 0.5;
+      background:
+        linear-gradient(#1A1510,#1A1510) left top / 16px 2px no-repeat,
+        linear-gradient(#1A1510,#1A1510) left top / 2px 16px no-repeat,
+        linear-gradient(#1A1510,#1A1510) right bottom / 16px 2px no-repeat,
+        linear-gradient(#1A1510,#1A1510) right bottom / 2px 16px no-repeat;
+    }
+
+    /* ---- colour mode ---- */
+    .tint-a, .tint-b, .tint-c { transition: background-color .5s cubic-bezier(.3,.7,.3,1); }
+    .cm-col .tint-a { background-color: var(--a); }
+    .cm-col .tint-b { background-color: var(--b); }
+    .cm-col .tint-c { background-color: #ECD78A; }
+    .cm-2d .tint-a, .cm-2d .tint-b, .cm-2d .tint-c { background-color: #F7F5EC; }
+    .cm-2d .only-col { opacity: 0; }
+    .only-col { transition: opacity .5s ease; }
+
+    /* ---- scroll reveal (JS-gated, so nothing can get stuck invisible) ---- */
+    .js [data-rv] { opacity: 0; transform: translateY(34px); }
+    [data-rv] { transition: opacity .66s cubic-bezier(.22,.72,.24,1), transform .66s cubic-bezier(.22,.72,.24,1); }
+    [data-rv].is-in { opacity: 1; transform: none; }
+    .js [data-rv="tilt"] { transform: translateY(40px) rotate(-1.6deg); }
+    .js [data-rv="left"] { transform: translateX(-46px); }
+    .js [data-rv="right"] { transform: translateX(46px); }
+    .js [data-rv="pop"] { transform: scale(0.9); }
+
+    /* pen-draws-itself line art */
+    .drw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .is-in .drw { animation: drawon 1.55s cubic-bezier(.5,.05,.2,1) forwards; }
+    .is-in .drw-2 { animation-delay: .18s; }
+    .is-in .drw-3 { animation-delay: .36s; }
+    .is-in .drw-4 { animation-delay: .54s; }
+    @keyframes drawon { to { stroke-dashoffset: 0; } }
+
+    @keyframes jiggle { 0%,100% { transform: rotate(-2deg) translateY(0) scaleY(1); } 45% { transform: rotate(1.5deg) translateY(-7px) scaleY(1.035); } 70% { transform: rotate(-.6deg) translateY(2px) scaleY(.975); } }
+    .jig { animation: jiggle 3.4s ease-in-out infinite; transform-origin: 50% 90%; }
+    @keyframes drift { to { background-position: 120px 90px; } }
+    .ht-drift { animation: drift 26s linear infinite; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+    .tick-row { display: flex; width: max-content; animation: ticker 26s linear infinite; }
+    @keyframes blink { 0%,72%,100% { opacity: 1; } 80%,92% { opacity: .25; } }
+    .blink { animation: blink 4.6s ease-in-out infinite; }
+
+    /* ---- click behaviour ---- */
+    .gpanel { cursor: zoom-in; transition: transform .22s cubic-bezier(.3,.8,.3,1), box-shadow .22s ease; }
+    .gpanel:hover { transform: translate(-3px,-3px); box-shadow: 11px 11px 0 #1A1510; }
+    .gpanel:active { transform: translate(3px,3px); box-shadow: 2px 2px 0 #1A1510; }
+    .pill { transition: transform .18s cubic-bezier(.3,.8,.3,1), box-shadow .18s ease; }
+    .pill:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #1A1510; }
+    .pill:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 #1A1510; }
+    .card-hv { transition: transform .24s cubic-bezier(.3,.8,.3,1), box-shadow .24s ease; }
+    .card-hv:hover { transform: translate(-4px,-4px) rotate(-.7deg); box-shadow: 12px 12px 0 #1A1510; }
+
+    @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes popin { 0% { opacity: 0; transform: scale(.82) rotate(-2.4deg); } 62% { opacity: 1; transform: scale(1.035) rotate(.8deg); } 100% { opacity: 1; transform: scale(1) rotate(0); } }
+    @keyframes burst { 0% { transform: scale(.25) rotate(-24deg); opacity: 0; } 55% { opacity: .95; } 100% { transform: scale(1) rotate(0); opacity: .9; } }
+    @keyframes bang { 0% { transform: scale(.3) rotate(-16deg); opacity: 0; } 55% { transform: scale(1.15) rotate(5deg); opacity: 1; } 100% { transform: scale(1) rotate(-3deg); opacity: 1; } }
+    .lb-back { animation: fadein .26s ease both; }
+    .lb-fig { animation: popin .42s cubic-bezier(.2,.9,.3,1) both; }
+    .lb-burst { animation: burst .55s cubic-bezier(.2,.9,.3,1) both; }
+    .lb-bang { animation: bang .5s cubic-bezier(.2,.9,.3,1) .08s both; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .js [data-rv] { opacity: 1 !important; transform: none !important; }
+      .drw, .is-in .drw { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+      .jig, .ht-drift, .tick-row, .blink { animation: none; }
+      .lb-back, .lb-fig, .lb-burst, .lb-bang { animation: none; }
+    }
+  </style>
+</helmet>
+
+<div class="page {{rootClass}}" style="--a: {{accent}}; --b: {{accent2}}; background: #1A1510; padding: 20px; font-size: 15px;">
+<div style="background: #F7F5EC; border-radius: 26px; overflow: hidden; position: relative;">
+
+  <!-- ===================== NAV ===================== -->
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 40px; border-bottom: 3px solid #1A1510;">
+    <div style="display: flex; align-items: center; gap: 13px;">
+      <svg width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="38" height="38" rx="11" stroke="#1A1510" stroke-width="3"/>
+        <path d="M13 29V13h7.5a4 4 0 0 1 0 8H13" stroke="#1A1510" stroke-width="3" stroke-linecap="square"/>
+        <path d="M13 21h8.4a4 4 0 0 1 0 8H13" stroke="#1A1510" stroke-width="3" stroke-linecap="square"/>
+        <circle cx="30.5" cy="15" r="2.6" fill="#1A1510"/>
+      </svg>
+      <div style="display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-family: 'Bricolage Grotesque', Helvetica, Arial, sans-serif; font-size: 21px; font-weight: 800; letter-spacing: -0.04em; line-height: 1;">BELOVED</span>
+        <span class="lbl" style="font-size: 9.5px; color: rgba(26,21,16,0.6);">2D Café · Budapest</span>
+      </div>
+    </div>
+
+    <nav style="display: flex; align-items: center; gap: 6px;">
+      <a href="#famous" style="font-size: 14px; font-weight: 500; padding: 9px 14px;">Pancakes &amp; drinks</a>
+      <a href="#interior" style="font-size: 14px; font-weight: 500; padding: 9px 14px;">The room</a>
+      <a href="#menu" style="font-size: 14px; font-weight: 500; padding: 9px 14px;">Menu</a>
+      <a href="#visit" style="font-size: 14px; font-weight: 500; padding: 9px 14px;">Visit</a>
+      <button type="button" onClick="{{toggleColour}}" class="pill ink-s" style="display: inline-flex; align-items: center; gap: 9px; background: #F7F5EC; border-radius: 999px; padding: 10px 17px; font-size: 13.5px; font-weight: 600; margin-left: 8px;">
+        <span style="width: 13px; height: 13px; border-radius: 999px; border: 2.5px solid #1A1510; display: inline-block; background: {{swatch}};"></span>{{colourLabel}}
+      </button>
+      <a href="#visit" class="pill ink-s" style="display: inline-flex; align-items: center; gap: 9px; background: #1A1510; color: #F7F5EC; border-radius: 999px; padding: 11px 19px; font-size: 13.5px; font-weight: 600;">
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.4c2.5 0 4.4 1.9 4.4 4.3C11.4 8.6 7 12.6 7 12.6S2.6 8.6 2.6 5.7C2.6 3.3 4.5 1.4 7 1.4Z" stroke="#F7F5EC" stroke-width="1.6"/><circle cx="7" cy="5.6" r="1.6" stroke="#F7F5EC" stroke-width="1.4"/></svg>
+        Szent István krt. 4
+      </a>
+    </nav>
+  </div>
+
+  <!-- ===================== HERO ===================== -->
+  <div style="display: grid; grid-template-columns: 1.03fr 1fr; border-bottom: 3px solid #1A1510;">
+
+    <div class="tint-a" style="position: relative; padding: 60px 54px 54px 54px; display: flex; flex-direction: column; gap: 26px; justify-content: center; overflow: hidden;">
+      <div class="ht ht-drift" style="position: absolute; inset: 0; pointer-events: none;"></div>
+
+      <svg viewBox="0 0 620 700" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.16; pointer-events: none;">
+        <g stroke="#1A1510" stroke-width="2" fill="none">
+          <path d="M-40 90 620 -30M-40 150 620 30M-40 214 620 94M-40 286 620 166"/>
+          <path d="M-40 620 620 740M-40 560 620 680" opacity="0.7"/>
+        </g>
+      </svg>
+
+      <div data-rv="left" style="position: relative; display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; background: #1A1510; color: #F7F5EC; border-radius: 999px; padding: 8px 16px;">
+        <span class="blink" style="width: 7px; height: 7px; border-radius: 999px; background: #95CA68; display: inline-block;"></span>
+        <span class="lbl" style="font-size: 10.5px;">Budapest&#39;s first 2D café</span>
+      </div>
+
+      <h1 data-rv style="position: relative; font-size: 84px; max-width: 11ch; transition-delay: .06s;">Step inside a drawing.</h1>
+
+      <p data-rv style="position: relative; font-size: 17.5px; line-height: 1.6; color: rgba(26,21,16,0.82); max-width: 44ch; transition-delay: .12s;">Every wall, every chair, every cup at Beloved is drawn in black ink — you sit <em>inside</em> the comic. Then it gets real: Japanese soufflé pancakes that wobble, ceremonial-grade matcha, bingsu and specialty coffee, on Szent István körút.</p>
+
+      <div data-rv style="position: relative; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; transition-delay: .18s;">
+        <a href="#menu" class="pill ink-s" style="display: inline-flex; align-items: center; gap: 10px; background: #1A1510; color: #F7F5EC; padding: 17px 28px; border-radius: 999px; font-size: 15.5px; font-weight: 600;">See what we make
+          <svg width="14" height="14" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M2.5 10.5 10.5 2.5M4.5 2.5h6v6" stroke="#F7F5EC" stroke-width="1.9" stroke-linecap="square"/></svg></a>
+        <a href="#interior" class="pill ink-s" style="display: inline-flex; align-items: center; gap: 10px; background: #F7F5EC; padding: 17px 26px; border-radius: 999px; font-size: 15.5px; font-weight: 600;">
+          <svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><rect x="1" y="2" width="10" height="8" rx="1.4" stroke="#1A1510" stroke-width="1.6"/><path d="m3 8 2-2.4 1.6 1.6L8.4 5.2 10 7" stroke="#1A1510" stroke-width="1.5"/></svg>
+          Look around the room</a>
+      </div>
+
+      <div data-rv style="position: relative; display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: rgba(26,21,16,0.7); transition-delay: .24s;">
+        <svg width="16" height="16" viewBox="0 0 15 15" fill="none" aria-hidden="true"><circle cx="7.5" cy="7.5" r="6.3" stroke="rgba(26,21,16,0.55)" stroke-width="1.5"/><path d="M7.5 4.2v3.6l2.4 1.5" stroke="rgba(26,21,16,0.75)" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>Walk-ins only — we don&#39;t take reservations. Doors open 09:00, seven days a week.</span>
+      </div>
+    </div>
+
+    <!-- the room, drawn -->
+    <div class="slot" style="position: relative; background: #F7F5EC; border-left: 3px solid #1A1510; overflow: hidden;" data-rv="pop">
+      <svg viewBox="0 0 620 700" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%;" aria-label="Line drawing of the café interior">
+        <rect width="620" height="700" fill="#F7F5EC"/>
+        <g stroke="#1A1510" fill="none" stroke-linecap="square">
+          <!-- back wall + floor -->
+          <path class="drw" pathLength="1" d="M0 470h620" stroke-width="3.4"/>
+          <path class="drw drw-2" pathLength="1" d="M64 470V196h180v274M376 470V196h180v274" stroke-width="3"/>
+          <path class="drw drw-2" pathLength="1" d="M64 196h180M376 196h180" stroke-width="3"/>
+          <!-- window panes -->
+          <path class="drw drw-3" pathLength="1" d="M154 196v274M64 300h180M64 384h180M466 196v274M376 300h180M376 384h180" stroke-width="1.8" opacity="0.85"/>
+          <!-- hanging lamps -->
+          <path class="drw drw-2" pathLength="1" d="M310 0v96M212 0v58M408 0v58" stroke-width="2.2"/>
+          <path class="drw drw-3" pathLength="1" d="M276 96h68l-14 34h-40zM186 58h52l-11 26h-30zM382 58h52l-11 26h-30z" stroke-width="2.6"/>
+          <!-- counter -->
+          <path class="drw drw-3" pathLength="1" d="M96 470h428v92H96z" stroke-width="3.2"/>
+          <path class="drw drw-4" pathLength="1" d="M96 500h428M150 500v62M230 500v62M310 500v62M390 500v62M470 500v62" stroke-width="1.8" opacity="0.7"/>
+          <!-- cake dome + cups on the counter -->
+          <path class="drw drw-4" pathLength="1" d="M150 470c0-20 16-34 34-34s34 14 34 34" stroke-width="2.4"/>
+          <path class="drw drw-4" pathLength="1" d="M398 470v-18h30v18M404 452v-6h18v6M436 462c8 0 8 8 0 8" stroke-width="2.2"/>
+          <!-- stools -->
+          <path class="drw drw-4" pathLength="1" d="M136 640v-52h56v52M148 588v52M180 588v52M136 612h56" stroke-width="2.6"/>
+          <path class="drw drw-4" pathLength="1" d="M428 640v-52h56v52M440 588v52M472 588v52M428 612h56" stroke-width="2.6"/>
+          <!-- plant -->
+          <path class="drw drw-3" pathLength="1" d="M300 700v-96M300 640c-30-8-44-34-40-58 26 2 42 22 40 58ZM300 610c30-10 42-38 36-62-26 4-40 26-36 62Z" stroke-width="2.4"/>
+        </g>
+        <g fill="#1A1510" opacity="0.1">
+          <rect x="0" y="196" width="620" height="274" fill="url(#dots)"/>
+        </g>
+        <defs><pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1A1510"/></pattern></defs>
+      </svg>
+
+      <!-- floating pancake sticker -->
+      <div class="jig" style="position: absolute; right: 34px; top: 46px; width: 176px; height: 176px;">
+        <svg viewBox="0 0 176 176" fill="none" aria-hidden="true">
+          <circle cx="88" cy="88" r="82" fill="#F7F5EC" stroke="#1A1510" stroke-width="3.4"/>
+          <g stroke="#1A1510" stroke-width="3" fill="none" stroke-linecap="round">
+            <path d="M46 116c0-9 19-15 42-15s42 6 42 15-19 15-42 15-42-6-42-15Z"/>
+            <path d="M50 100c0-10 17-17 38-17s38 7 38 17"/>
+            <path d="M54 84c0-11 15-19 34-19s34 8 34 19"/>
+            <path d="M78 62c2-8 8-11 12-6s10 3 12-4"/>
+          </g>
+          <path d="M86 44c0-7 6-11 6-11s6 4 6 11-3 9-6 9-6-2-6-9Z" fill="#95CA68" stroke="#1A1510" stroke-width="2.6" class="only-col"/>
+          <path d="M86 44c0-7 6-11 6-11s6 4 6 11-3 9-6 9-6-2-6-9Z" stroke="#1A1510" stroke-width="2.6" fill="none"/>
+        </svg>
+      </div>
+
+      <!-- hand annotation -->
+      <div style="position: absolute; left: 30px; bottom: 96px; display: flex; align-items: center; gap: 8px;">
+        <svg width="52" height="34" viewBox="0 0 52 34" fill="none" aria-hidden="true"><path d="M2 4c14 22 34 26 48 22" stroke="#1A1510" stroke-width="2.2" stroke-linecap="round"/><path d="M44 20l6 6-8 2" stroke="#1A1510" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="hand" style="font-size: 25px; transform: rotate(-4deg); display: inline-block;">yes, the walls really look like this</span>
+      </div>
+
+      <!-- corner sticker -->
+      <div class="ink-s" style="position: absolute; right: 26px; bottom: 26px; background: #FF937E; border-radius: 999px; padding: 13px 20px; transform: rotate(-6deg);">
+        <span class="lbl" style="font-size: 11.5px;">No booking · just walk in</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TICKER ===================== -->
+  <div style="background: #1A1510; color: #F7F5EC; padding: 15px 0; overflow: hidden; border-bottom: 3px solid #1A1510;">
+    <div class="tick-row">
+      <div style="display: flex; align-items: center; gap: 26px; padding-right: 26px; white-space: nowrap;">
+        <span class="lbl" style="font-size: 13px;">Soufflé pancakes</span><span style="color: #95CA68;">◆</span>
+        <span class="lbl" style="font-size: 13px;">Ceremonial-grade matcha</span><span style="color: #FF937E;">◆</span>
+        <span class="lbl" style="font-size: 13px;">Bingsu</span><span style="color: #95CA68;">◆</span>
+        <span class="lbl" style="font-size: 13px;">Specialty coffee</span><span style="color: #FF937E;">◆</span>
+        <span class="lbl" style="font-size: 13px;">Inari</span><span style="color: #95CA68;">◆</span>
+        <span class="lbl" style="font-size: 13px;">Drawn from floor to ceiling</span><span style="color: #FF937E;">◆</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 26px; padding-right: 26px; white-space: nowrap;" aria-hidden="true">
+        <span class="lbl" style="font-size: 13px;">Soufflé pancakes</span><span style="color: #95CA68;">◆</span>
+        <span class="lbl" style="font-size: 13px;">Ceremonial-grade matcha</span><span style="color: #FF937E;">◆</span>
+        <span class="lbl" style="font-size: 13px;">Bingsu</span><span style="color: #95CA68;">◆</span>
+        <span class="lbl" style="font-size: 13px;">Specialty coffee</span><span style="color: #FF937E;">◆</span>
+        <span class="lbl" style="font-size: 13px;">Inari</span><span style="color: #95CA68;">◆</span>
+        <span class="lbl" style="font-size: 13px;">Drawn from floor to ceiling</span><span style="color: #FF937E;">◆</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== FAMOUS FOR ===================== -->
+  <div id="famous" style="padding: 78px 54px 84px 54px; border-bottom: 3px solid #1A1510;">
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 44px;">
+      <div data-rv="left" style="display: flex; flex-direction: column; gap: 16px;">
+        <span class="lbl" style="color: rgba(26,21,16,0.55);">— — What we actually make — —</span>
+        <h2 style="font-size: 56px; max-width: 16ch;">Four things worth the walk across the körút.</h2>
+      </div>
+      <p data-rv="right" style="font-size: 16px; line-height: 1.6; color: rgba(26,21,16,0.72); max-width: 36ch; padding-bottom: 8px;">Soufflé pancakes are made to order, so they take a while. That wait is the entire reason they wobble.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px;">
+
+      <div class="ink card-hv tint-a" data-rv="tilt" style="border-radius: 20px; padding: 26px 24px 24px 24px; display: flex; flex-direction: column; gap: 16px; min-height: 340px;">
+        <svg width="96" height="80" viewBox="0 0 96 80" fill="none" aria-hidden="true">
+          <g stroke="#1A1510" stroke-width="2.8" fill="#F7F5EC" stroke-linecap="round">
+            <path d="M14 60c0-7 15-12 34-12s34 5 34 12-15 12-34 12-34-5-34-12Z"/>
+            <path d="M17 46c0-8 14-13 31-13s31 5 31 13"/>
+            <path d="M20 32c0-8 12-14 28-14s28 6 28 14"/>
+          </g>
+          <path d="M40 16c1-7 7-9 10-5s8 2 9-3" stroke="#1A1510" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <circle cx="70" cy="20" r="5" fill="#1A1510"/>
+        </svg>
+        <h3 style="font-size: 25px;">Japanese soufflé pancakes</h3>
+        <p style="font-size: 14.5px; line-height: 1.55; color: rgba(26,21,16,0.75);">Three stacked clouds that jiggle when the plate lands. The house signature, and the reason most people find us.</p>
+        <div style="margin-top: auto; display: flex; align-items: baseline; gap: 8px;">
+          <span style="font-family: 'Bricolage Grotesque', Helvetica, Arial, sans-serif; font-size: 26px; font-weight: 800;">2 200 Ft</span>
+          <span class="lbl" style="font-size: 10px; color: rgba(26,21,16,0.5);">from</span>
+        </div>
+      </div>
+
+      <div class="ink card-hv tint-b" data-rv="tilt" style="border-radius: 20px; padding: 26px 24px 24px 24px; display: flex; flex-direction: column; gap: 16px; min-height: 340px; transition-delay: .07s;">
+        <svg width="96" height="80" viewBox="0 0 96 80" fill="none" aria-hidden="true">
+          <g stroke="#1A1510" stroke-width="2.8" fill="#F7F5EC" stroke-linecap="round">
+            <path d="M22 28h44l-5 40a8 8 0 0 1-8 7H35a8 8 0 0 1-8-7L22 28Z"/>
+            <path d="M24 40c-8-1-11 5-11 10s5 10 12 9"/>
+            <path d="M28 38h32"/>
+          </g>
+          <g stroke="#1A1510" stroke-width="2.4" fill="none" stroke-linecap="round">
+            <path d="M40 20c-3-6 2-9 0-14M52 20c-3-6 2-9 0-14"/>
+          </g>
+        </svg>
+        <h3 style="font-size: 25px;">Ceremonial-grade matcha</h3>
+        <p style="font-size: 14.5px; line-height: 1.55; color: rgba(26,21,16,0.75);">Whisked to order, not scooped from a sweetened tin. Hot, iced, or as a latte with the green sitting on top.</p>
+        <div style="margin-top: auto; display: flex; align-items: baseline; gap: 8px;">
+          <span style="font-family: 'Bricolage Grotesque', Helvetica, Arial, sans-serif; font-size: 26px; font-weight: 800;">1 500 Ft</span>
+          <span class="lbl" style="font-size: 10px; color: rgba(26,21,16,0.5);">latte</span>
+        </div>
+      </div>
+
+      <div class="ink card-hv tint-c" data-rv="tilt" style="border-radius: 20px; padding: 26px 24px 24px 24px; display: flex; flex-direction: column; gap: 16px; min-height: 340px; transition-delay: .14s;">
+        <svg width="96" height="80" viewBox="0 0 96 80" fill="none" aria-hidden="true">
+          <g stroke="#1A1510" stroke-width="2.8" fill="#F7F5EC" stroke-linecap="round">
+            <path d="M24 44h48l-6 26a6 6 0 0 1-6 5H36a6 6 0 0 1-6-5l-6-26Z"/>
+            <path d="M28 44c0-14 9-22 20-22s20 8 20 22"/>
+            <path d="M36 30c3-8 9-12 12-12s9 4 12 12"/>
+          </g>
+          <g stroke="#1A1510" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M48 18V6M40 12l-4-5M56 12l4-5"/></g>
+        </svg>
+        <h3 style="font-size: 25px;">Bingsu</h3>
+        <p style="font-size: 14.5px; line-height: 1.55; color: rgba(26,21,16,0.75);">A snowdrift of shaved milk ice built for two people and one very long spoon. Built to be shared, not photographed alone.</p>
+        <div style="margin-top: auto; display: flex; align-items: baseline; gap: 8px;">
+          <span style="font-family: 'Bricolage Grotesque', Helvetica, Arial, sans-serif; font-size: 26px; font-weight: 800;">2 500 Ft</span>
+          <span class="lbl" style="font-size: 10px; color: rgba(26,21,16,0.5);">from</span>
+        </div>
+      </div>
+
+      <div class="ink card-hv" data-rv="tilt" style="border-radius: 20px; padding: 26px 24px 24px 24px; display: flex; flex-direction: column; gap: 16px; min-height: 340px; background: #1A1510; color: #F7F5EC; transition-delay: .21s;">
+        <svg width="96" height="80" viewBox="0 0 96 80" fill="none" aria-hidden="true">
+          <g stroke="#F7F5EC" stroke-width="2.8" fill="none" stroke-linecap="round">
+            <path d="M22 32h44v22a16 16 0 0 1-16 16H38a16 16 0 0 1-16-16V32Z"/>
+            <path d="M66 38h8a9 9 0 0 1 0 18h-8"/>
+            <path d="M18 74h54"/>
+            <path d="M36 22c-3-6 2-9 0-14M50 22c-3-6 2-9 0-14"/>
+          </g>
+        </svg>
+        <h3 style="font-size: 25px; color: #F7F5EC;">Specialty coffee</h3>
+        <p style="font-size: 14.5px; line-height: 1.55; color: rgba(247,245,236,0.76);">Filter and espresso for the people who came for the room but stayed for something properly pulled.</p>
+        <div style="margin-top: auto; display: flex; align-items: baseline; gap: 8px;">
+          <span style="font-family: 'Bricolage Grotesque', Helvetica, Arial, sans-serif; font-size: 26px; font-weight: 800; color: #95CA68;">1 200–1 600 Ft</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== THE ROOM / GALLERY ===================== -->
+  <div id="interior" style="position: relative; padding: 78px 54px 84px 54px; border-bottom: 3px solid #1A1510; background: #EEEBE1; overflow: hidden;">
+    <div class="ht" style="position: absolute; inset: 0; pointer-events: none;"></div>
+
+    <div style="position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 44px;">
+      <div data-rv="left" style="display: flex; flex-direction: column; gap: 16px;">
+        <span class="lbl" style="color: rgba(26,21,16,0.55);">— — The room — —</span>
+        <h2 style="font-size: 56px; max-width: 15ch;">Nothing in here is a photograph.</h2>
+      </div>
+      <div data-rv="right" style="display: flex; align-items: center; gap: 12px; padding-bottom: 10px;">
+        <span class="hand" style="font-size: 24px; transform: rotate(-3deg); display: inline-block;">click a panel →</span>
+        <svg width="46" height="30" viewBox="0 0 46 30" fill="none" aria-hidden="true"><path d="M2 26C12 6 30 2 44 8" stroke="#1A1510" stroke-width="2.2" stroke-linecap="round"/><path d="M38 3l7 5-4 7" stroke="#1A1510" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+
+    <div style="position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px;">
+
+      <button type="button" onClick="{{open1}}" class="ink gpanel slot" data-rv="pop" style="grid-column: span 2; grid-row: span 2; border-radius: 18px; background: #F7F5EC; padding: 0; overflow: hidden; min-height: 620px; position: relative; text-align: left;">
+        <svg viewBox="0 0 640 620" preserveAspectRatio="xMidYMid slice" style="width: 100%; height: 100%; display: block;" aria-label="Line drawing of the café counter">
+          <rect width="640" height="620" fill="#F7F5EC"/>
+          <g stroke="#1A1510" fill="none" stroke-linecap="square">
+            <path d="M0 420h640" stroke-width="3.4"/>
+            <path d="M70 420V120h500v300" stroke-width="3"/>
+            <path d="M110 160h180v130H110zM350 160h180v130H350z" stroke-width="2.4"/>
+            <path d="M200 160v130M110 225h180M440 160v130M350 225h180" stroke-width="1.6" opacity="0.6"/>
+            <path d="M120 470h400v130H120z" stroke-width="3.2"/>
+            <path d="M120 508h400" stroke-width="2"/>
+            <path d="M180 508v92M260 508v92M340 508v92M420 508v92" stroke-width="1.5" opacity="0.55"/>
+            <path d="M180 470c0-24 18-42 40-42s40 18 40 42" stroke-width="2.6"/>
+            <path d="M400 470v-26h40v26M408 444v-8h24v8" stroke-width="2.4"/>
+            <path d="M320 0v72M320 72h-34l12 34h44l12-34h-34" stroke-width="2.6"/>
+          </g>
+          <rect x="70" y="120" width="500" height="300" fill="url(#d2)" opacity="0.1"/>
+          <defs><pattern id="d2" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#1A1510"/></pattern></defs>
+        </svg>
+        <span class="ink-s" style="position: absolute; left: 20px; bottom: 20px; background: #1A1510; color: #F7F5EC; border-radius: 999px; padding: 10px 17px;"><span class="lbl" style="font-size: 10.5px;">01 · The counter</span></span>
+      </button>
+
+      <button type="button" onClick="{{open2}}" class="ink gpanel slot" data-rv="pop" style="grid-column: span 2; border-radius: 18px; background: #F7F5EC; padding: 0; overflow: hidden; min-height: 300px; position: relative; text-align: left; transition-delay: .07s;">
+        <svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" style="width: 100%; height: 100%; display: block;" aria-label="Line drawing of a soufflé pancake stack">
+          <rect width="640" height="300" fill="#F7F5EC"/>
+          <g stroke="#1A1510" fill="none" stroke-linecap="round">
+            <path d="M170 236c0-16 68-28 150-28s150 12 150 28-68 28-150 28-150-12-150-28Z" stroke-width="3.4"/>
+            <path d="M186 200c0-18 60-31 134-31s134 13 134 31" stroke-width="3"/>
+            <path d="M200 164c0-19 54-33 120-33s120 14 120 33" stroke-width="3"/>
+            <path d="M284 118c4-18 18-24 26-12s22 6 26-10" stroke-width="2.8"/>
+            <path d="M120 258h400" stroke-width="2.2" opacity="0.5"/>
+          </g>
+          <g stroke="#1A1510" stroke-width="2" opacity="0.45" fill="none"><path d="M40 60l70 24M40 110l70 6M40 160l70-14M600 60l-70 24M600 110l-70 6M600 160l-70-14"/></g>
+        </svg>
+        <span class="ink-s" style="position: absolute; left: 20px; bottom: 20px; background: #1A1510; color: #F7F5EC; border-radius: 999px; padding: 10px 17px;"><span class="lbl" style="font-size: 10.5px;">02 · The wobble</span></span>
+      </button>
+
+      <button type="button" onClick="{{open3}}" class="ink gpanel slot" data-rv="pop" style="border-radius: 18px; background: #F7F5EC; padding: 0; overflow: hidden; min-height: 300px; position: relative; text-align: left; transition-delay: .14s;">
+        <svg viewBox="0 0 310 300" preserveAspectRatio="xMidYMid slice" style="width: 100%; height: 100%; display: block;" aria-label="Line drawing of a matcha bowl and whisk">
+          <rect width="310" height="300" fill="#F7F5EC"/>
+          <g stroke="#1A1510" fill="none" stroke-linecap="round">
+            <path d="M62 168h124l-14 74a20 20 0 0 1-20 16h-56a20 20 0 0 1-20-16l-14-74Z" stroke-width="3.2"/>
+            <path d="M72 190c26 12 96 12 122 0" stroke-width="2.2"/>
+            <path d="M206 44v70M198 114h18l-4 60h-10z" stroke-width="2.8"/>
+            <path d="M198 130h18M198 148h18" stroke-width="1.8" opacity="0.7"/>
+          </g>
+          <g stroke="#1A1510" stroke-width="2" fill="none" opacity="0.6"><path d="M96 128c8-14 20-14 28 0s20 14 28 0"/></g>
+        </svg>
+        <span class="ink-s" style="position: absolute; left: 16px; bottom: 16px; background: #1A1510; color: #F7F5EC; border-radius: 999px; padding: 9px 15px;"><span class="lbl" style="font-size: 10px;">03 · Matcha</span></span>
+      </button>
+
+      <button type="button" onClick="{{open4}}" class="ink gpanel slot" data-rv="pop" style="border-radius: 18px; background: #F7F5EC; padding: 0; overflow: hidden; min-height: 300px; position: relative; text-align: left; transition-delay: .21s;">
+        <svg viewBox="0 0 310 300" preserveAspectRatio="xMidYMid slice" style="width: 100%; height: 100%; display: block;" aria-label="Line drawing of a bingsu bowl">
+          <rect width="310" height="300" fill="#F7F5EC"/>
+          <g stroke="#1A1510" fill="none" stroke-linecap="round">
+            <path d="M72 176h166l-20 78a16 16 0 0 1-16 12h-94a16 16 0 0 1-16-12l-20-78Z" stroke-width="3.2"/>
+            <path d="M84 176c0-46 30-74 71-74s71 28 71 74" stroke-width="3"/>
+            <path d="M108 138c10-26 28-40 47-40s37 14 47 40" stroke-width="2.4"/>
+            <path d="M155 96V50M126 68l-14-18M184 68l14-18" stroke-width="2.4"/>
+          </g>
+          <circle cx="155" cy="40" r="9" stroke="#1A1510" stroke-width="2.6" fill="none"/>
+        </svg>
+        <span class="ink-s" style="position: absolute; left: 16px; bottom: 16px; background: #1A1510; color: #F7F5EC; border-radius: 999px; padding: 9px 15px;"><span class="lbl" style="font-size: 10px;">04 · Bingsu</span></span>
+      </button>
+
+      <button type="button" onClick="{{open5}}" class="ink gpanel slot" data-rv="pop" style="grid-column: span 2; border-radius: 18px; background: #F7F5EC; padding: 0; overflow: hidden; min-height: 300px; position: relative; text-align: left; transition-delay: .28s;">
+        <svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" style="width: 100%; height: 100%; display: block;" aria-label="Line drawing of the window seat">
+          <rect width="640" height="300" fill="#F7F5EC"/>
+          <g stroke="#1A1510" fill="none" stroke-linecap="square">
+            <path d="M0 232h640" stroke-width="3.2"/>
+            <path d="M60 232V40h240v192" stroke-width="3"/>
+            <path d="M180 40v192M60 136h240" stroke-width="1.8" opacity="0.7"/>
+            <path d="M360 232v-96h180v96M360 168h180" stroke-width="3"/>
+            <path d="M392 136V96h24v40M480 136V96h24v40" stroke-width="2.4"/>
+            <path d="M400 232v46M524 232v46M380 278h164" stroke-width="2.4"/>
+          </g>
+          <rect x="60" y="40" width="240" height="192" fill="url(#d3)" opacity="0.12"/>
+          <defs><pattern id="d3" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#1A1510"/></pattern></defs>
+        </svg>
+        <span class="ink-s" style="position: absolute; left: 20px; bottom: 20px; background: #1A1510; color: #F7F5EC; border-radius: 999px; padding: 10px 17px;"><span class="lbl" style="font-size: 10.5px;">05 · The window seat</span></span>
+      </button>
+
+      <button type="button" onClick="{{open6}}" class="ink gpanel slot" data-rv="pop" style="grid-column: span 2; border-radius: 18px; background: #F7F5EC; padding: 0; overflow: hidden; min-height: 300px; position: relative; text-align: left; transition-delay: .35s;">
+        <svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" style="width: 100%; height: 100%; display: block;" aria-label="Line drawing of a drawn coffee cup">
+          <rect width="640" height="300" fill="#F7F5EC"/>
+          <g stroke="#1A1510" fill="none" stroke-linecap="round">
+            <path d="M236 108h168v78a52 52 0 0 1-52 52h-64a52 52 0 0 1-52-52v-78Z" stroke-width="3.4"/>
+            <path d="M404 130h30a26 26 0 0 1 0 52h-30" stroke-width="3"/>
+            <path d="M206 254h228" stroke-width="2.6"/>
+            <path d="M280 88c-8-14 6-20 0-32M340 88c-8-14 6-20 0-32" stroke-width="2.4"/>
+          </g>
+          <g stroke="#1A1510" stroke-width="2" opacity="0.4" fill="none"><path d="M60 90l90 30M60 150l90 4M60 210l90-24M580 90l-90 30M580 150l-90 4M580 210l-90-24"/></g>
+        </svg>
+        <span class="ink-s" style="position: absolute; left: 20px; bottom: 20px; background: #1A1510; color: #F7F5EC; border-radius: 999px; padding: 10px 17px;"><span class="lbl" style="font-size: 10.5px;">06 · Even the cup</span></span>
+      </button>
+    </div>
+
+    <p data-rv style="position: relative; margin-top: 26px; font-size: 13.5px; color: rgba(26,21,16,0.55); max-width: 78ch;">Each panel above is a placeholder drawing sized for a real photograph — drop the Instagram shots straight in and the layout holds.</p>
+
+    <!-- ---------- lightbox ---------- -->
+    <sc-if value="{{lbOn}}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; inset: 0; z-index: 40;">
+        <button type="button" onClick="{{closeLb}}" aria-label="Close" class="lb-back" style="position: absolute; inset: 0; width: 100%; height: 100%; background: rgba(26,21,16,0.88); border: 0; cursor: zoom-out;"></button>
+
+        <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 70px 60px; pointer-events: none;">
+          <svg class="lb-burst" viewBox="0 0 400 400" aria-hidden="true" style="position: absolute; width: 1180px; height: 1180px; opacity: 0.9;">
+            <path d="M200 8l24 62 52-44-14 66 66-16-44 52 62 24-62 24 44 52-66-16 14 66-52-44-24 62-24-62-52 44 14-66-66 16 44-52-62-24 62-24-44-52 66 16-14-66 52 44 24-62Z" fill="{{accent}}" opacity="0.28"/>
+          </svg>
+
+          <div class="lb-fig ink" style="position: relative; pointer-events: auto; background: #F7F5EC; border-radius: 24px; width: 1020px; max-width: 100%; overflow: hidden;">
+            <div style="position: relative; height: 520px; background: #F7F5EC; display: grid; place-items: center; overflow: hidden;">
+
+              <sc-if value="{{is1}}" hint-placeholder-val="{{ true }}">
+                <svg viewBox="0 0 640 620" preserveAspectRatio="xMidYMid meet" style="width: 100%; height: 100%;" aria-label="The café counter, enlarged">
+                  <g stroke="#1A1510" fill="none" stroke-linecap="square">
+                    <path d="M0 420h640" stroke-width="3.4"/><path d="M70 420V120h500v300" stroke-width="3"/>
+                    <path d="M110 160h180v130H110zM350 160h180v130H350z" stroke-width="2.4"/>
+                    <path d="M200 160v130M110 225h180M440 160v130M350 225h180" stroke-width="1.6" opacity="0.6"/>
+                    <path d="M120 470h400v130H120z" stroke-width="3.2"/><path d="M120 508h400" stroke-width="2"/>
+                    <path d="M180 508v92M260 508v92M340 508v92M420 508v92" stroke-width="1.5" opacity="0.55"/>
+                    <path d="M180 470c0-24 18-42 40-42s40 18 40 42" stroke-width="2.6"/>
+                    <path d="M400 470v-26h40v26M408 444v-8h24v8" stroke-width="2.4"/>
+                    <path d="M320 0v72M320 72h-34l12 34h44l12-34h-34" stroke-width="2.6"/>
+                  </g>
+                </svg>
+              </sc-if>
+
+              <sc-if value="{{is2}}" hint-placeholder-val="{{ false }}">
+                <svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMid meet" style="width: 100%; height: 100%;" aria-label="Soufflé pancake stack, enlarged">
+                  <g stroke="#1A1510" fill="none" stroke-linecap="round">
+                    <path d="M170 236c0-16 68-28 150-28s150 12 150 28-68 28-150 28-150-12-150-28Z" stroke-width="3.4"/>
+                    <path d="M186 200c0-18 60-31 134-31s134 13 134 31" stroke-width="3"/>
+                    <path d="M200 164c0-19 54-33 120-33s120 14 120 33" stroke-width="3"/>
+                    <path d="M284 118c4-18 18-24 26-12s22 6 26-10" stroke-width="2.8"/>
+                    <path d="M120 258h400" stroke-width="2.2" opacity="0.5"/>
+                  </g>
+                  <g stroke="#1A1510" stroke-width="2" opacity="0.45" fill="none"><path d="M40 60l70 24M40 110l70 6M40 160l70-14M600 60l-70 24M600 110l-70 6M600 160l-70-14"/></g>
+                </svg>
+              </sc-if>
+
+              <sc-if value="{{is3}}" hint-placeholder-val="{{ false }}">
+                <svg viewBox="0 0 310 300" preserveAspectRatio="xMidYMid meet" style="width: 100%; height: 100%;" aria-label="Matcha bowl and whisk, enlarged">
+                  <g stroke="#1A1510" fill="none" stroke-linecap="round">
+                    <path d="M62 168h124l-14 74a20 20 0 0 1-20 16h-56a20 20 0 0 1-20-16l-14-74Z" stroke-width="3.2"/>
+                    <path d="M72 190c26 12 96 12 122 0" stroke-width="2.2"/>
+                    <path d="M206 44v70M198 114h18l-4 60h-10z" stroke-width="2.8"/>
+                    <path d="M198 130h18M198 148h18" stroke-width="1.8" opacity="0.7"/>
+                    <path d="M96 128c8-14 20-14 28 0s20 14 28 0" stroke-width="2" opacity="0.6"/>
+                  </g>
+                </svg>
+              </sc-if>
+
+              <sc-if value="{{is4}}" hint-placeholder-val="{{ false }}">
+                <svg viewBox="0 0 310 300" preserveAspectRatio="xMidYMid meet" style="width: 100%; height: 100%;" aria-label="Bingsu bowl, enlarged">
+                  <g stroke="#1A1510" fill="none" stroke-linecap="round">
+                    <path d="M72 176h166l-20 78a16 16 0 0 1-16 12h-94a16 16 0 0 1-16-12l-20-78Z" stroke-width="3.2"/>
+                    <path d="M84 176c0-46 30-74 71-74s71 28 71 74" stroke-width="3"/>
+                    <path d="M108 138c10-26 28-40 47-40s37 14 47 40" stroke-width="2.4"/>
+                    <path d="M155 96V50M126 68l-14-18M184 68l14-18" stroke-width="2.4"/>
+                    <circle cx="155" cy="40" r="9" stroke-width="2.6"/>
+                  </g>
+                </svg>
+              </sc-if>
+
+              <sc-if value="{{is5}}" hint-placeholder-val="{{ false }}">
+                <svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMid meet" style="width: 100%; height: 100%;" aria-label="The window seat, enlarged">
+                  <g stroke="#1A1510" fill="none" stroke-linecap="square">
+                    <path d="M0 232h640" stroke-width="3.2"/><path d="M60 232V40h240v192" stroke-width="3"/>
+                    <path d="M180 40v192M60 136h240" stroke-width="1.8" opacity="0.7"/>
+                    <path d="M360 232v-96h180v96M360 168h180" stroke-width="3"/>
+                    <path d="M392 136V96h24v40M480 136V96h24v40" stroke-width="2.4"/>
+                    <path d="M400 232v46M524 232v46M380 278h164" stroke-width="2.4"/>
+                  </g>
+                </svg>
+              </sc-if>
+
+              <sc-if value="{{is6}}" hint-placeholder-val="{{ false }}">
+                <svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMid meet" style="width: 100%; height: 100%;" aria-label="A drawn coffee cup, enlarged">
+                  <g stroke="#1A1510" fill="none" stroke-linecap="round">
+                    <path d="M236 108h168v78a52 52 0 0 1-52 52h-64a52 52 0 0 1-52-52v-78Z" stroke-width="3.4"/>
+                    <path d="M404 130h30a26 26 0 0 1 0 52h-30" stroke-width="3"/>
+                    <path d="M206 254h228" stroke-width="2.6"/>
+                    <path d="M280 88c-8-14 6-20 0-32M340 88c-8-14 6-20 0-32" stroke-width="2.4"/>
+                  </g>
+                  <g stroke="#1A1510" stroke-width="2" opacity="0.4" fill="none"><path d="M60 90l90 30M60 150l90 4M60 210l90-24M580 90l-90 30M580 150l-90 4M580 210l-90-24"/></g>
+                </svg>
+              </sc-if>
+
+              <div class="lb-bang" style="position: absolute; right: 34px; top: 26px; transform: rotate(-4deg);">
+                <span style="font-family: 'Bricolage Grotesque', Helvetica, Arial, sans-serif; font-size: 56px; font-weight: 800; letter-spacing: -0.04em; color: #1A1510; -webkit-text-stroke: 0;">{{lbBang}}</span>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 24px 28px; border-top: 3px solid #1A1510; background: #F7F5EC;">
+              <div style="display: flex; flex-direction: column; gap: 6px;">
+                <h3 style="font-size: 27px;">{{lbTitle}}</h3>
+                <p style="font-size: 14.5px; line-height: 1.5; color: rgba(26,21,16,0.7); max-width: 66ch;">{{lbCaption}}</p>
+              </div>
+              <button type="button" onClick="{{closeLb}}" class="pill ink-s" style="flex: none; display: inline-flex; align-items: center; gap: 9px; background: #1A1510; color: #F7F5EC; border-radius: 999px; padding: 13px 20px; font-size: 13.5px; font-weight: 600;">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.4 2.4l7.2 7.2M9.6 2.4L2.4 9.6" stroke="#F7F5EC" stroke-width="2" stroke-linecap="round"/></svg>Close
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+
+  <!-- ===================== HOW A VISIT GOES ===================== -->
+  <div style="padding: 78px 54px 84px 54px; border-bottom: 3px solid #1A1510;">
+    <div data-rv="left" style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 44px;">
+      <span class="lbl" style="color: rgba(26,21,16,0.55);">— — Three panels, start to finish — —</span>
+      <h2 style="font-size: 56px; max-width: 18ch;">How a visit actually goes.</h2>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;">
+
+      <div class="ink" data-rv="tilt" style="border-radius: 20px; background: #F7F5EC; padding: 30px 28px; display: flex; flex-direction: column; gap: 18px; min-height: 300px;">
+        <div class="ink-s tint-a" style="width: 54px; height: 54px; border-radius: 999px; display: grid; place-items: center; font-family: 'Bricolage Grotesque', Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 800;">1</div>
+        <h3 style="font-size: 27px;">Walk in.</h3>
+        <p style="font-size: 15px; line-height: 1.6; color: rgba(26,21,16,0.76);">There is no booking system and there isn&#39;t going to be one — every table is first come, first served. Weekend afternoons are the busiest hour of our week; a weekday morning is the quiet one.</p>
+      </div>
+
+      <div class="ink" data-rv="tilt" style="border-radius: 20px; background: #F7F5EC; padding: 30px 28px; display: flex; flex-direction: column; gap: 18px; min-height: 300px; transition-delay: .08s;">
+        <div class="ink-s tint-b" style="width: 54px; height: 54px; border-radius: 999px; display: grid; place-items: center; font-family: 'Bricolage Grotesque', Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 800;">2</div>
+        <h3 style="font-size: 27px;">Order at the counter.</h3>
+        <p style="font-size: 15px; line-height: 1.6; color: rgba(26,21,16,0.76);">Then take a seat and let it happen. Soufflé pancakes are whipped, folded and baked to order — nothing is sitting under a lamp waiting for you, which is exactly why they arrive tall.</p>
+      </div>
+
+      <div class="ink" data-rv="tilt" style="border-radius: 20px; background: #F7F5EC; padding: 30px 28px; display: flex; flex-direction: column; gap: 18px; min-height: 300px; transition-delay: .16s;">
+        <div class="ink-s tint-c" style="width: 54px; height: 54px; border-radius: 999px; display: grid; place-items: center; font-family: 'Bricolage Grotesque', Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 800;">3</div>
+        <h3 style="font-size: 27px;">The room does the rest.</h3>
+        <p style="font-size: 15px; line-height: 1.6; color: rgba(26,21,16,0.76);">You are sitting inside a drawing, so the photo takes itself. Tag us and we&#39;ll probably repost it — the whole café was built to be looked at from every angle.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SPEECH BUBBLES ===================== -->
+  <div style="position: relative; padding: 76px 54px 84px 54px; background: #1A1510; color: #F7F5EC; border-bottom: 3px solid #1A1510; overflow: hidden;">
+    <svg viewBox="0 0 1400 520" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.14;">
+      <g stroke="#F7F5EC" stroke-width="1.6" fill="none"><path d="M700 260-200-60M700 260-200 120M700 260-200 320M700 260-200 520M700 260-200 700M700 260 1600-60M700 260 1600 120M700 260 1600 320M700 260 1600 520M700 260 1600 700"/></g>
+    </svg>
+
+    <div style="position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 46px;">
+      <div data-rv="left" style="display: flex; flex-direction: column; gap: 16px;">
+        <span class="lbl" style="color: rgba(247,245,236,0.55);">— — Out loud — —</span>
+        <h2 style="font-size: 52px; color: #F7F5EC; max-width: 20ch;">What people say on the way out.</h2>
+      </div>
+      <div data-rv="right" class="ink-s" style="background: #FF937E; color: #1A1510; border-radius: 999px; padding: 11px 18px; transform: rotate(-2deg); box-shadow: 4px 4px 0 #F7F5EC;">
+        <span class="lbl" style="font-size: 10.5px;">Draft copy — swap for real reviews</span>
+      </div>
+    </div>
+
+    <div style="position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px;">
+
+      <div data-rv="pop" style="display: flex; flex-direction: column;">
+        <div class="ink-s" style="background: #F7F5EC; color: #1A1510; border-radius: 22px; padding: 26px 26px 24px 26px;">
+          <p style="font-size: 17px; line-height: 1.5; font-weight: 500;">“I walked in, laughed out loud, and then ordered the pancakes because everyone else had them. Both were right.”</p>
+        </div>
+        <svg width="60" height="34" viewBox="0 0 60 34" fill="none" aria-hidden="true" style="margin-left: 42px; margin-top: -3px;"><path d="M2 0h48L14 32Z" fill="#F7F5EC" stroke="#1A1510" stroke-width="2.5" stroke-linejoin="round"/></svg>
+        <div style="margin-top: 12px; margin-left: 6px;">
+          <div class="lbl" style="font-size: 11px;">[GUEST NAME]</div>
+          <div style="font-size: 13px; color: rgba(247,245,236,0.55); margin-top: 4px;">[Google review · month]</div>
+        </div>
+      </div>
+
+      <div data-rv="pop" style="display: flex; flex-direction: column; transition-delay: .09s;">
+        <div class="ink-s" style="background: #95CA68; color: #1A1510; border-radius: 22px; padding: 26px 26px 24px 26px;">
+          <p style="font-size: 17px; line-height: 1.5; font-weight: 500;">“The matcha is the real thing — properly whisked, actually bitter under the sweetness. Not a green syrup.”</p>
+        </div>
+        <svg width="60" height="34" viewBox="0 0 60 34" fill="none" aria-hidden="true" style="margin-left: 42px; margin-top: -3px;"><path d="M2 0h48L14 32Z" fill="#95CA68" stroke="#1A1510" stroke-width="2.5" stroke-linejoin="round"/></svg>
+        <div style="margin-top: 12px; margin-left: 6px;">
+          <div class="lbl" style="font-size: 11px;">[GUEST NAME]</div>
+          <div style="font-size: 13px; color: rgba(247,245,236,0.55); margin-top: 4px;">[Google review · month]</div>
+        </div>
+      </div>
+
+      <div data-rv="pop" style="display: flex; flex-direction: column; transition-delay: .18s;">
+        <div class="ink-s" style="background: #F7F5EC; color: #1A1510; border-radius: 22px; padding: 26px 26px 24px 26px;">
+          <p style="font-size: 17px; line-height: 1.5; font-weight: 500;">“Came for the walls, stayed two hours. The bingsu is enormous — bring somebody to help you finish it.”</p>
+        </div>
+        <svg width="60" height="34" viewBox="0 0 60 34" fill="none" aria-hidden="true" style="margin-left: 42px; margin-top: -3px;"><path d="M2 0h48L14 32Z" fill="#F7F5EC" stroke="#1A1510" stroke-width="2.5" stroke-linejoin="round"/></svg>
+        <div style="margin-top: 12px; margin-left: 6px;">
+          <div class="lbl" style="font-size: 11px;">[GUEST NAME]</div>
+          <div style="font-size: 13px; color: rgba(247,245,236,0.55); margin-top: 4px;">[Google review · month]</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MENU BOARD ===================== -->
+  <div id="menu" style="padding: 78px 54px 84px 54px; border-bottom: 3px solid #1A1510; background: #EEEBE1;">
+    <div style="display: grid; grid-template-columns: 1fr 1.32fr; gap: 40px; align-items: start;">
+
+      <div data-rv="left" style="display: flex; flex-direction: column; gap: 22px; padding-top: 6px;">
+        <span class="lbl" style="color: rgba(26,21,16,0.55);">— — The short menu — —</span>
+        <h2 style="font-size: 54px; max-width: 12ch;">Sweet first. Always.</h2>
+        <p style="font-size: 16px; line-height: 1.62; color: rgba(26,21,16,0.75); max-width: 40ch;">The full board lives at the counter and moves with the season. This is the part of it that never does.</p>
+        <a href="menu.html" class="pill ink-s" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; background: #1A1510; color: #F7F5EC; padding: 15px 24px; border-radius: 999px; font-size: 15px; font-weight: 600;">See the full menu
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M2.5 10.5 10.5 2.5M4.5 2.5h6v6" stroke="#F7F5EC" stroke-width="1.9" stroke-linecap="square"/></svg></a>
+        <span class="hand" style="font-size: 23px; transform: rotate(-3deg); display: inline-block; color: rgba(26,21,16,0.8); margin-top: 4px;">cash &amp; card both fine</span>
+      </div>
+
+      <div class="ink" data-rv="right" style="border-radius: 22px; background: #F7F5EC; overflow: hidden;">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 28px; border-bottom: 3px solid #1A1510; background: #1A1510; color: #F7F5EC;">
+          <span class="lbl" style="font-size: 12px;">Beloved · the regulars</span>
+          <span class="lbl" style="font-size: 12px; color: rgba(247,245,236,0.6);">Ft</span>
+        </div>
+
+        <div style="display: flex; flex-direction: column;">
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 20px 28px; border-bottom: 1.5px solid #D3D1CA;">
+            <div><div style="font-size: 17.5px; font-weight: 600;">Soufflé pancakes, plain</div><div style="font-size: 13.5px; color: rgba(26,21,16,0.6); margin-top: 3px;">Three of them, butter and syrup</div></div>
+            <div style="font-family: 'Bricolage Grotesque', Helvetica, Arial, sans-serif; font-size: 21px; font-weight: 800;">2 200</div>
+          </div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 20px 28px; border-bottom: 1.5px solid #D3D1CA;">
+            <div><div style="font-size: 17.5px; font-weight: 600;">Soufflé pancakes, matcha</div><div style="font-size: 13.5px; color: rgba(26,21,16,0.6); margin-top: 3px;">Same clouds, ceremonial dust</div></div>
+            <div style="font-family: 'Bricolage Grotesque', Helvetica, Arial, sans-serif; font-size: 21px; font-weight: 800; color: rgba(26,21,16,0.45);">[PRICE]</div>
+          </div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 20px 28px; border-bottom: 1.5px solid #D3D1CA;">
+            <div><div style="font-size: 17.5px; font-weight: 600;">Ceremonial matcha latte</div><div style="font-size: 13.5px; color: rgba(26,21,16,0.6); margin-top: 3px;">Hot or iced, whisked to order</div></div>
+            <div style="font-family: 'Bricolage Grotesque', Helvetica, Arial, sans-serif; font-size: 21px; font-weight: 800;">1 500</div>
+          </div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 20px 28px; border-bottom: 1.5px solid #D3D1CA;">
+            <div><div style="font-size: 17.5px; font-weight: 600;">Bingsu</div><div style="font-size: 13.5px; color: rgba(26,21,16,0.6); margin-top: 3px;">Shaved milk ice, built for two</div></div>
+            <div style="font-family: 'Bricolage Grotesque', Helvetica, Arial, sans-serif; font-size: 21px; font-weight: 800;">2 500</div>
+          </div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 20px 28px; border-bottom: 1.5px solid #D3D1CA;">
+            <div><div style="font-size: 17.5px; font-weight: 600;">Specialty coffee</div><div style="font-size: 13.5px; color: rgba(26,21,16,0.6); margin-top: 3px;">Espresso through to filter</div></div>
+            <div style="font-family: 'Bricolage Grotesque', Helvetica, Arial, sans-serif; font-size: 21px; font-weight: 800;">1 200–1 600</div>
+          </div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 20px 28px;">
+            <div><div style="font-size: 17.5px; font-weight: 600;">Inari</div><div style="font-size: 13.5px; color: rgba(26,21,16,0.6); margin-top: 3px;">The one savoury thing on the board</div></div>
+            <div style="font-family: 'Bricolage Grotesque', Helvetica, Arial, sans-serif; font-size: 21px; font-weight: 800; color: rgba(26,21,16,0.45);">[PRICE]</div>
+          </div>
+        </div>
+
+        <div class="tint-a" style="padding: 16px 28px; border-top: 3px solid #1A1510;">
+          <span style="font-size: 13px; color: rgba(26,21,16,0.72);">Prices here were read off a public listing dated [MONTH YEAR] — check them against the counter board before launch.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== VISIT ===================== -->
+  <div id="visit" style="display: grid; grid-template-columns: 1fr 1fr; border-bottom: 3px solid #1A1510;">
+
+    <div class="tint-b" style="position: relative; padding: 76px 54px 80px 54px; display: flex; flex-direction: column; gap: 30px; overflow: hidden;">
+      <div class="ht" style="position: absolute; inset: 0; pointer-events: none;"></div>
+
+      <div data-rv="left" style="position: relative; display: flex; flex-direction: column; gap: 16px;">
+        <span class="lbl" style="color: rgba(26,21,16,0.55);">— — Come and find us — —</span>
+        <h2 style="font-size: 54px; max-width: 13ch;">Szent István körút 4.</h2>
+        <p style="font-size: 16px; line-height: 1.6; color: rgba(26,21,16,0.78); max-width: 40ch;">Újlipótváros, District XIII, 1137 Budapest. Trams 4 and 6 run the length of the körút and stop a short walk either side of the door.</p>
+      </div>
+
+      <div data-rv style="position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; transition-delay: .08s;">
+        <div class="ink-s" style="background: #F7F5EC; border-radius: 16px; padding: 20px 22px;">
+          <div class="lbl" style="font-size: 10px; color: rgba(26,21,16,0.55); margin-bottom: 10px;">Monday – Thursday</div>
+          <div style="font-family: 'Bricolage Grotesque', Helvetica, Arial, sans-serif; font-size: 25px; font-weight: 800;">09:00 – 21:00</div>
+        </div>
+        <div class="ink-s" style="background: #F7F5EC; border-radius: 16px; padding: 20px 22px;">
+          <div class="lbl" style="font-size: 10px; color: rgba(26,21,16,0.55); margin-bottom: 10px;">Friday – Sunday</div>
+          <div style="font-family: 'Bricolage Grotesque', Helvetica, Arial, sans-serif; font-size: 25px; font-weight: 800;">10:00 – 22:00</div>
+        </div>
+      </div>
+
+      <div data-rv style="position: relative; display: flex; flex-direction: column; gap: 12px; transition-delay: .14s;">
+        <div style="display: flex; align-items: center; gap: 11px; font-size: 15px;">
+          <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.6" stroke="#1A1510" stroke-width="1.7"/><path d="m5 8.2 2.1 2.1L11 6.2" stroke="#1A1510" stroke-width="1.9" stroke-linecap="square"/></svg>
+          <span>Walk-ins only — no reservations, no waiting list.</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 11px; font-size: 15px;">
+          <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.6" y="1.6" width="12.8" height="12.8" rx="4" stroke="#1A1510" stroke-width="1.7"/><circle cx="8" cy="8" r="3.2" stroke="#1A1510" stroke-width="1.7"/><circle cx="11.9" cy="4.2" r="1" fill="#1A1510"/></svg>
+          <a href="https://www.instagram.com/belovedcafe.budapest/" style="font-weight: 600;">@belovedcafe.budapest</a>
+        </div>
+        <div style="display: flex; align-items: center; gap: 11px; font-size: 15px;">
+          <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.6 3.2a1.3 1.3 0 0 1 1.3-1.2h1.7l1.1 3.1-1.5 1.1a9.5 9.5 0 0 0 4.3 4.3l1.1-1.5 3.1 1.1v1.7a1.3 1.3 0 0 1-1.2 1.3A11 11 0 0 1 2.6 3.2Z" stroke="#1A1510" stroke-width="1.5"/></svg>
+          <span style="color: rgba(26,21,16,0.62);">[PHONE NUMBER]</span>
+        </div>
+      </div>
+
+      <div data-rv style="position: relative; display: flex; gap: 12px; flex-wrap: wrap; transition-delay: .2s;">
+        <a href="[GOOGLE MAPS LINK]" class="pill ink-s" style="display: inline-flex; align-items: center; gap: 10px; background: #1A1510; color: #F7F5EC; padding: 15px 24px; border-radius: 999px; font-size: 15px; font-weight: 600;">Open in Maps
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M2.5 10.5 10.5 2.5M4.5 2.5h6v6" stroke="#F7F5EC" stroke-width="1.9" stroke-linecap="square"/></svg></a>
+        <a href="https://www.instagram.com/belovedcafe.budapest/" class="pill ink-s" style="display: inline-flex; align-items: center; gap: 10px; background: #F7F5EC; padding: 15px 24px; border-radius: 999px; font-size: 15px; font-weight: 600;">Today on Instagram</a>
+      </div>
+    </div>
+
+    <div class="slot" data-rv="right" style="position: relative; background: #F7F5EC; border-left: 3px solid #1A1510; min-height: 620px; overflow: hidden;">
+      <svg viewBox="0 0 620 620" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%;" aria-label="Schematic drawing of the location on Szent István körút">
+        <rect width="620" height="620" fill="#F7F5EC"/>
+        <g stroke="#1A1510" fill="none">
+          <path d="M-20 250h660M-20 330h660" stroke-width="3.2"/>
+          <path d="M-20 290h660" stroke-width="2" stroke-dasharray="16 14" opacity="0.5"/>
+          <path d="M120 0v250M120 330v290M400 0v250M400 330v290" stroke-width="2.2" opacity="0.7"/>
+          <path d="M96 62h140v150H96zM264 62h108v150H264zM96 380h140v170H96zM264 380h108v170H264zM430 62h130v150H430zM430 380h130v170H430z" stroke-width="2" opacity="0.55"/>
+        </g>
+        <text x="30" y="238" font-family="Bricolage Grotesque, Helvetica, Arial, sans-serif" font-size="19" font-weight="800" fill="#1A1510" opacity="0.75" letter-spacing="1">SZENT ISTVÁN KÖRÚT</text>
+        <text x="30" y="52" font-family="Bricolage Grotesque, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#1A1510" opacity="0.45" letter-spacing="2">← DUNA</text>
+        <text x="404" y="602" font-family="Bricolage Grotesque, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#1A1510" opacity="0.45" letter-spacing="2">NYUGATI →</text>
+      </svg>
+
+      <div class="ink-s jig" style="position: absolute; left: 232px; top: 240px; width: 116px; height: 116px; border-radius: 999px; background: #95CA68; display: grid; place-items: center; text-align: center;">
+        <span class="lbl" style="font-size: 11px; line-height: 1.35;">Beloved<br>krt. 4</span>
+      </div>
+
+      <div class="ink-s" style="position: absolute; right: 26px; top: 26px; background: #F7F5EC; border-radius: 14px; padding: 13px 17px; transform: rotate(2deg);">
+        <span class="lbl" style="font-size: 10.5px; color: rgba(26,21,16,0.62);">Schematic — swap for a live map embed</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <div style="background: #1A1510; color: #F7F5EC; padding: 60px 54px 44px 54px;">
+    <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 50px; flex-wrap: wrap;">
+      <div style="display: flex; flex-direction: column; gap: 20px; max-width: 40ch;">
+        <div style="display: flex; align-items: center; gap: 13px;">
+          <svg width="40" height="40" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="38" height="38" rx="11" stroke="#F7F5EC" stroke-width="3"/>
+            <path d="M13 29V13h7.5a4 4 0 0 1 0 8H13" stroke="#F7F5EC" stroke-width="3" stroke-linecap="square"/>
+            <path d="M13 21h8.4a4 4 0 0 1 0 8H13" stroke="#F7F5EC" stroke-width="3" stroke-linecap="square"/>
+            <circle cx="30.5" cy="15" r="2.6" fill="#95CA68"/>
+          </svg>
+          <span style="font-family: 'Bricolage Grotesque', Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 800; letter-spacing: -0.04em;">BELOVED</span>
+        </div>
+        <p style="font-size: 14.5px; line-height: 1.6; color: rgba(247,245,236,0.7);">An Asian-inspired café in Budapest, drawn from floor to ceiling. Soufflé pancakes, ceremonial matcha, bingsu and specialty coffee, seven days a week.</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <span class="lbl" style="font-size: 10px; color: rgba(247,245,236,0.45);">Find us</span>
+        <span style="font-size: 14.5px; line-height: 1.6;">Szent István krt. 4<br>1137 Budapest</span>
+        <a href="https://www.instagram.com/belovedcafe.budapest/" style="color: #95CA68; font-size: 14.5px; font-weight: 600;">@belovedcafe.budapest</a>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <span class="lbl" style="font-size: 10px; color: rgba(247,245,236,0.45);">Open</span>
+        <span style="font-size: 14.5px; line-height: 1.6; color: rgba(247,245,236,0.8);">Mon – Thu&nbsp;&nbsp;09:00 – 21:00<br>Fri – Sun&nbsp;&nbsp;10:00 – 22:00</span>
+        <span style="font-size: 13.5px; color: rgba(247,245,236,0.5);">[EMAIL] · [PHONE]</span>
+      </div>
+    </div>
+
+    <div style="margin-top: 44px; padding-top: 22px; border-top: 1.5px solid rgba(247,245,236,0.2); display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap;">
+      <span style="font-size: 12.5px; color: rgba(247,245,236,0.45);">© [YEAR] 2D Café Beloved · Budapest</span>
+      <span style="font-size: 12.5px; color: rgba(247,245,236,0.45);">Every illustration on this page stands in for a real photograph.</span>
+    </div>
+  </div>
+
+</div>
+</div>
+</x-dc>
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#95CA68","options":["#95CA68","#FF937E","#ECD78A","#48C5FF"],"section":"Brand"},"accent2":{"editor":"color","default":"#FF937E","options":["#FF937E","#95CA68","#ECD78A","#48C5FF"],"section":"Brand"},"colourMode":{"editor":"boolean","default":false,"section":"Brand"},"$preview":{"width":1440,"height":6650}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    document.documentElement.classList.add('js');
+
+    var reveal = function (el) { el.classList.add('is-in'); };
+    var start = function () {
+      var els = document.querySelectorAll('[data-rv]');
+      if (!els.length) { return; }
+      if (!('IntersectionObserver' in window)) {
+        Array.prototype.forEach.call(els, reveal);
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { reveal(entry.target); io.unobserve(entry.target); }
+        });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+      Array.prototype.forEach.call(els, function (el) { io.observe(el); });
+    };
+
+    this._boot = setTimeout(start, 40);
+    this._safety = setTimeout(function () {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-rv]'), reveal);
+    }, 2800);
+  }
+
+  componentWillUnmount() {
+    clearTimeout(this._boot);
+    clearTimeout(this._safety);
+  }
+
+  renderVals() {
+    var s = this.state || {};
+    var accent = this.props.accent ?? '#95CA68';
+    var accent2 = this.props.accent2 ?? '#FF937E';
+    var colour = s.colour === undefined ? (this.props.colourMode ?? false) : s.colour;
+    var self = this;
+
+    var panels = [
+      null,
+      { title: 'The counter', bang: 'CLINK!', caption: 'Order here, then find a seat. The cake dome, the grinder and the wall behind them are all outlines — the only thing with real depth is what ends up on your plate.' },
+      { title: 'The wobble', bang: 'WOBBLE!', caption: 'Three souffle pancakes, whipped and baked to order. They arrive tall, shake when the plate lands, and start settling immediately. Eat them first, photograph them faster.' },
+      { title: 'Ceremonial matcha', bang: 'WHISK!', caption: 'Ceremonial grade, whisked in the bowl rather than shaken out of a sweetened tin. Bitter underneath, which is the point.' },
+      { title: 'Bingsu', bang: 'BRRR!', caption: 'A drift of shaved milk ice, built tall enough that two people and one long spoon is the sensible order.' },
+      { title: 'The window seat', bang: 'CLICK!', caption: 'The corner everybody photographs. Drawn window frames, drawn table, drawn chair — and real daylight coming through from the korut.' },
+      { title: 'Even the cup', bang: 'SIP!', caption: 'The crockery is in on it too. A flat white in a cup with a hand-drawn shadow that does not move when you do.' }
+    ];
+
+    var lb = s.lb || 0;
+    var active = panels[lb] || panels[1];
+    var open = function (i) { return function () { self.setState({ lb: i }); }; };
+
+    return {
+      accent: accent,
+      accent2: accent2,
+      rootClass: colour ? 'cm-col' : 'cm-2d',
+      swatch: colour ? accent : '#F7F5EC',
+      colourLabel: colour ? 'Back to 2D' : 'Splash colour',
+      toggleColour: function () { self.setState({ colour: !colour }); },
+
+      open1: open(1), open2: open(2), open3: open(3),
+      open4: open(4), open5: open(5), open6: open(6),
+      closeLb: function () { self.setState({ lb: 0 }); },
+
+      lbOn: lb > 0,
+      is1: lb === 1, is2: lb === 2, is3: lb === 3,
+      is4: lb === 4, is5: lb === 5, is6: lb === 6,
+      lbTitle: active.title,
+      lbCaption: active.caption,
+      lbBang: active.bang
+    };
+  }
+}
+</script>
+</body>
+</html>
